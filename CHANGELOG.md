@@ -3,6 +3,13 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
+## Unreleased
+
+### Security
+
+- **React Router 7.18.7.** React Router 7.18.3 had three advisories for server-side rendering: an unbounded route-manifest expansion (GHSA-2rq8-3rm6-2w8f), an escaping gap in meta refresh attributes (GHSA-mjj8-rxh9-q8f5) and prototype pollution in its turbo-stream deserializer (GHSA-qhgm-jj2j-75wj). nexdeck renders in the browser only, so none of them could be reached; the fixed version is in anyway.
+- **Build tools: cross-spawn 7.1.2 and glob 14.0.7.** Both only run while the frontend is built and are not in the image (GHSA-ghv9-86vm-4v8m, GHSA-qxr8-q827-836c).
+
 ## 1.12.0 (2026-11-27)
 
 ### Added
