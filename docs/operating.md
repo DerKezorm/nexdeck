@@ -113,3 +113,24 @@ docker compose run --rm -e NEXDECK_RESCUE=1 nexdeck
 That prints a one-time sign-in link, valid for fifteen minutes, and nothing
 else; it does not start the server. Use it, set a password, and start
 normally again. The link is written to the terminal only, never to the log.
+
+Without a compose file at hand (TrueNAS, Unraid, Portainer), ask the running
+container instead. It keeps running, nothing needs a restart:
+
+```
+docker exec -u nexdeck -e NEXDECK_RESCUE=1 <container> python -c "import app.main"
+```
+
+`docker ps` names the container; on TrueNAS it is usually
+`ix-nexdeck-nexdeck-1`, and the commands need `sudo` in the host shell. From a
+shell already inside the container, such as the one TrueNAS opens from the
+app's container list:
+
+```
+cd /app && NEXDECK_RESCUE=1 gosu nexdeck python -c "import app.main"
+```
+
+Run it as the `nexdeck` user as shown, not as root, so the files in the data
+directory keep their owner. Without a public address set under System, the link
+starts with `http://localhost:8000`: replace that part with the address you
+open nexdeck at and keep the rest.
