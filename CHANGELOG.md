@@ -9,6 +9,8 @@ project uses semantic versioning.
 
 - **React Router 7.18.7.** React Router 7.18.3 had three advisories for server-side rendering: an unbounded route-manifest expansion (GHSA-2rq8-3rm6-2w8f), an escaping gap in meta refresh attributes (GHSA-mjj8-rxh9-q8f5) and prototype pollution in its turbo-stream deserializer (GHSA-qhgm-jj2j-75wj). nexdeck renders in the browser only, so none of them could be reached; the fixed version is in anyway.
 - **Build tools: cross-spawn 7.1.2 and glob 14.0.7.** Both only run while the frontend is built and are not in the image (GHSA-ghv9-86vm-4v8m, GHSA-qxr8-q827-836c).
+- **DOMPurify 3.5.1.** DOMPurify 3.4.17 could let template expressions reassemble in sanitized output when the SAFE_FOR_TEMPLATES option is on (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j). nexdeck does not use that option, so it could not be reached; the fixed version is in anyway.
+- **Build tool: terser 5.51.4.** It only runs while the frontend is built and is not in the image (GHSA-6jpm-p5cq-9q44).
 
 ## 1.12.0 (2026-11-27)
 
