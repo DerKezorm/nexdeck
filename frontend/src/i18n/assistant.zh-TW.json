@@ -96,7 +96,7 @@
       "testOk": "{{model}} 有回應。",
       "loadModels": "載入模型",
       "vision": "模型能理解圖片",
-      "visionHelp": "啟用後，造型編輯器會向它展示舞臺，讓它看到自己做出的效果。Claude 始終支援；Ollama 的模型只有部分支援（llava、qwen-vl、gemma3）。"
+      "visionHelp": "啟用後，主題編輯器會向它展示舞臺，讓它看到自己做出的效果。Claude 始終支援；Ollama 的模型只有部分支援（llava、qwen-vl、gemma3）。"
     }
   }
 }

@@ -22,7 +22,7 @@
     "empty": "還沒有發現任何內容。請新增 Docker、Portainer、Synology 或 Proxmox 連線，然後再次查詢。",
     "kind": {
       "integration": "連線",
-      "tile": "應用方塊",
+      "tile": "應用捷徑",
       "container": "容器",
       "guest": "虛擬機器或 LXC"
     },
@@ -34,9 +34,9 @@
     "diagnose": "診斷",
     "suggestionContainer": "{{child}} 很可能執行在 {{host}} 上的容器 {{name}} 中",
     "suggestionGuest": "{{child}} 很可能執行在 {{host}} 上的 {{name}} 中",
-    "tileOf": "{{name}}（應用方塊）",
+    "tileOf": "{{name}}（應用捷徑）",
     "proposedMark": "待確認",
-    "withTile": "+ 應用方塊",
+    "withTile": "+ 應用捷徑",
     "showAll": "顯示所有容器（{{count}} 個無內容）",
     "onlyUsed": "僅顯示有服務的容器",
     "direct": "直接在機器上",

@@ -5,7 +5,7 @@
     "notFound": "這個服務、容器或虛擬機器已不存在。",
     "kind": {
       "integration": "連線",
-      "tile": "應用方塊",
+      "tile": "應用捷徑",
       "container": "容器",
       "guest": "虛擬機器"
     },

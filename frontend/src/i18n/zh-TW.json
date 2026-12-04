@@ -261,7 +261,7 @@
     },
     "docker": {
       "label": "連線 Docker 主機",
-      "help": "容器會變成方塊，其狀態、CPU 和記憶體會即時顯示。",
+      "help": "容器會變成捷徑，其狀態、CPU 和記憶體會即時顯示。",
       "host": "引擎位址",
       "hostHelp": "把 /var/run/docker.sock 掛載到容器中，或使用 tcp://host:2375。"
     },
@@ -293,7 +293,7 @@
       "assistant": "助手",
       "inventory": "清單",
       "cards": "自訂卡片",
-      "skins": "造型工坊"
+      "skins": "主題工坊"
     },
     "mail": {
       "title": "郵件伺服器",
@@ -367,7 +367,7 @@
       "edit": "編輯 {{name}}",
       "new": "新增 {{name}} 整合",
       "test": "測試連線",
-      "betaHelp": "此介面卡尚未在真實執行個體上得到確認。如果發現問題，請回饋。",
+      "betaHelp": "此介面卡尚未在真實的實例上得到確認。如果發現問題，請回饋。",
       "docs": "API 文件",
       "guide": "如何設定",
       "name": "名稱",
@@ -599,10 +599,10 @@
         "sky": "天藍色",
         "slate": "石板灰"
       },
-      "themeTitle": "顏色主題",
-      "themeHelp": "整個介面的顏色，包括深色和淺色。亮度開關仍然有效：一個主題同時包含兩種。",
+      "themeTitle": "配色",
+      "themeHelp": "整個介面的顏色，包括深色和淺色。亮度開關仍然有效：一個配色同時包含兩種。",
       "themeOwn": "nexdeck",
-      "themeWeak": "此主題的某些顏色難以閱讀，對比度低於 4.5:1：",
+      "themeWeak": "此配色的某些顏色難以閱讀，對比度低於 4.5:1：",
       "brightness": {
         "dark": "深色",
         "light": "淺色"
@@ -625,16 +625,16 @@
         "border-strong": "粗線條"
       },
       "ratio": "（{{ratio}}:1）",
-      "themeShare": "貼上主題或帶走這個主題",
-      "themeShareHelp": "主題由名稱以及深色和淺色的顏色（以 #rrggbb 表示）組成，格式為 JSON。省略的顏色保持 nexdeck 的預設值。",
-      "themePasteLabel": "JSON 格式的主題",
+      "themeShare": "貼上配色或帶走這個配色",
+      "themeShareHelp": "配色由名稱以及深色和淺色的顏色（以 #rrggbb 表示）組成，格式為 JSON。省略的顏色保持 nexdeck 的預設值。",
+      "themePasteLabel": "JSON 格式的配色",
       "themePaste": {
         "json": "這不是 JSON。",
-        "shape": "主題需要名稱，以及深色、淺色或兩者的顏色。"
+        "shape": "配色需要名稱，以及深色、淺色或兩者的顏色。"
       },
-      "themeTake": "使用此主題",
+      "themeTake": "使用此配色",
       "themeExport": "另存為檔案",
-      "themeAccent": "主題為深色和淺色各自帶有強調色。下方的自訂顏色仍然優先。",
+      "themeAccent": "配色為深色和淺色各自帶有強調色。下方的自訂顏色仍然優先。",
       "loadFailed": "無法從伺服器讀取外觀。",
       "retry": "重試",
       "cardsTitle": "卡片",
@@ -652,7 +652,7 @@
       "gap": "卡片間距",
       "pixels": "{{count}} px",
       "looksTitle": "風格",
-      "looksHelp": "相配的主題和卡片，一鍵應用。立即顯示；用按鈕儲存。",
+      "looksHelp": "相配的配色和卡片，一鍵應用。立即顯示；用按鈕儲存。",
       "looks": {
         "classic": "nexdeck",
         "midnight": "午夜霓虹",
@@ -665,7 +665,7 @@
         "1984": "1984"
       },
       "lookShare": "分享這個風格",
-      "lookShareHelp": "主題、自訂顏色和卡片風格合成一段短文字：在這裡複製，貼上到另一個 nexdeck 中。你自己的樣式表不包含在內，因為它是程式碼。",
+      "lookShareHelp": "配色、自訂顏色和卡片風格合成一段短文字：在這裡複製，貼上到另一個 nexdeck 中。你自己的樣式表不包含在內，因為它是程式碼。",
       "lookCopy": "複製風格",
       "lookCopied": "已複製",
       "lookPasteLabel": "要貼上的風格",
@@ -727,9 +727,9 @@
           "all": "用於所有地方"
         }
       },
-      "skinReplaces": "預設造型「{{name}}」取代了：{{parts}}。這裡設定的內容仍會儲存，在沒有該造型時會恢復。",
+      "skinReplaces": "預設主題「{{name}}」取代了：{{parts}}。這裡設定的內容仍會儲存，在沒有該主題時會恢復。",
       "replacedPart": {
-        "theme": "顏色主題",
+        "theme": "配色",
         "accent": "強調色",
         "card_style": "卡片樣式",
         "radius": "圓角",
@@ -837,7 +837,7 @@
       "enabled": "在家庭網路內無需密碼登入",
       "enabledHelp": "主動退出登入後，該瀏覽器十二小時內不再自動登入。",
       "networks": "家庭網路",
-      "networksHelp": "每行一個，例如 192.168.1.0/24。僅限私有位址段。設定為自動開啟其位址的應用方塊也會使用它們，即使登入開關已關閉。",
+      "networksHelp": "每行一個，例如 192.168.1.0/24。僅限私有位址段。設定為自動開啟其位址的應用捷徑也會使用它們，即使登入開關已關閉。",
       "account": "帳號",
       "accountHelp": "絕不會是管理員。此帳號無法在平板上設定密碼、電子郵件地址、第二道驗證、API token 或 Kiosk 連結。",
       "noAccount": "選擇帳號",
@@ -892,37 +892,37 @@
     },
     "addressBar": {
       "title": "從位址列",
-      "tiles": "每個應用方塊都可以在其設定中設定一個簡稱來回應：{{example}} 會在你可以開啟的看板上開啟簡稱為 plex 的方塊。",
-      "engines": "Chrome、Edge 和 Firefox 可以把 nexdeck 新增為搜尋引擎。在那裡輸入簡稱會開啟對應的方塊，輸入其他詞則會開啟這裡的搜尋列並帶上這些詞，輸入時位址列還會提示方塊和卡片。Chrome 和 Edge 在「設定」「搜尋引擎」「管理搜尋引擎」下列出它，可以在那裡啟用；Firefox 則在位址列的選單中提供。",
+      "tiles": "每個應用捷徑都可以在其設定中設定一個簡稱來回應：{{example}} 會在你可以開啟的看板上開啟簡稱為 plex 的捷徑。",
+      "engines": "Chrome、Edge 和 Firefox 可以把 nexdeck 新增為搜尋引擎。在那裡輸入簡稱會開啟對應的捷徑，輸入其他詞則會開啟這裡的搜尋列並帶上這些詞，輸入時位址列還會提示捷徑和卡片。Chrome 和 Edge 在「設定」「搜尋引擎」「管理搜尋引擎」下列出它，可以在那裡啟用；Firefox 則在位址列的選單中提供。",
       "safari": "Safari 無法用這種方式新增搜尋引擎。那裡可以使用指向短位址的書籤。"
     },
     "skins": {
-      "title": "造型",
-      "help": "造型改變的不只是顏色：還有邊框、小圖片、動效和聲音。需要輸入密碼、金鑰或確認的頁面始終保持 nexdeck 自己的繪製方式，只採用造型的顏色。",
-      "none": "nexdeck，無造型",
+      "title": "主題",
+      "help": "主題改變的不只是顏色：還有邊框、小圖片、動效和聲音。需要輸入密碼、金鑰或確認的頁面始終保持 nexdeck 自己的繪製方式，只採用主題的顏色。",
+      "none": "nexdeck，無主題",
       "installation": "本安裝的",
       "off": "已關閉，與此版本不再相容",
-      "yours": "你的造型",
-      "yoursHelp": "為自己使用本安裝中的某個造型，或使用所有人都在用的那個。",
-      "sounds": "造型的聲音",
-      "soundsHelp": "點按造型配有聲音的部分時發出短促的提示音。需要輸入密碼的頁面上永遠不會有。",
-      "import": "匯入造型",
-      "importHelp": "貼上造型檔案、外觀或主題。外觀或主題會變成只含顏色和形狀的造型。",
+      "yours": "你的主題",
+      "yoursHelp": "為自己使用本安裝中的某個主題，或使用所有人都在用的那個。",
+      "sounds": "主題的聲音",
+      "soundsHelp": "點按主題配有聲音的部分時發出短促的提示音。需要輸入密碼的頁面上永遠不會有。",
+      "import": "匯入主題",
+      "importHelp": "貼上主題檔案、外觀或配色。外觀或配色會變成只含顏色和形狀的主題。",
       "importButton": "匯入",
-      "imported": "造型已匯入。請在上方選擇它來使用。",
+      "imported": "主題已匯入。請在上方選擇它來使用。",
       "download": "{{name}}（檔案）",
       "delete": "刪除 {{name}}",
       "deleteTitle": "刪除 {{name}}？",
-      "deleteBody": "正在使用它的人會重新使用本安裝的造型。",
-      "toWorkshop": "造型在造型工坊中製作、匯入和分享。",
-      "toWorkshopLink": "前往造型工坊",
+      "deleteBody": "正在使用它的人會重新使用本安裝的主題。",
+      "toWorkshop": "主題在主題工坊中製作、匯入和分享。",
+      "toWorkshopLink": "前往主題工坊",
       "origin": {
         "own": "你自己的",
         "shop": "來自 Card shop",
         "builtin": "nexdeck 自帶"
       },
-      "defaultTitle": "預設造型",
-      "defaultLead": "所有沒有在「個人資料」中自選造型的人都會看到它。"
+      "defaultTitle": "預設主題",
+      "defaultLead": "所有沒有在「個人資料」中自選主題的人都會看到它。"
     }
   },
   "menu": {
@@ -1188,7 +1188,7 @@
     "link": "連結",
     "linkHelp": "點選卡片時跳轉的位置。留空則使用服務位址。",
     "integrationOptional": "整合（可選）",
-    "integrationFollowHelp": "位址、圖示和可達性檢查跟隨整合。只要改一次它的位址，所有方塊都會跟隨。",
+    "integrationFollowHelp": "位址、圖示和可達性檢查跟隨整合。只要改一次它的位址，所有捷徑都會跟隨。",
     "linkFollows": "留空：使用整合的位址。",
     "integration": "整合",
     "noIntegration": "無",
@@ -1198,7 +1198,7 @@
     "keepPage": "保留在此頁面",
     "health": {
       "enable": "檢查可達性",
-      "help": "方塊上的圓點顯示該位址是否有回應。",
+      "help": "捷徑上的圓點顯示該位址是否有回應。",
       "kind": "檢查",
       "interval": "間隔（秒）",
       "target": "目標",
@@ -1211,7 +1211,7 @@
     "iconSearching": "搜尋中…",
     "iconNothing": "沒有符合「{{query}}」的 Logo。",
     "iconSearchFailed": "無法載入 Logo 索引。請稍後重試。",
-    "betaHelp": "此介面卡尚未在真實執行個體上得到確認。如果發現問題，請回饋。",
+    "betaHelp": "此介面卡尚未在真實的實例上得到確認。如果發現問題，請回饋。",
     "timezoneBrowser": "瀏覽器時區",
     "timezoneUnknown": "此時區不在瀏覽器的清單中。請檢查拼寫。",
     "iconPlaceholder": "radarr、proxmox、lucide:rss、https://…",
@@ -1257,20 +1257,20 @@
     "pictureLibraryEmpty": "還沒有上傳任何內容。請先上傳檔案。",
     "app": {
       "label": "目錄中的應用",
-      "help": "名稱、圖示、位址和可達性檢查都來自應用。只要在「系統」「應用」中改一次，所有方塊都會跟隨。",
+      "help": "名稱、圖示、位址和可達性檢查都來自應用。只要在「系統」「應用」中改一次，所有捷徑都會跟隨。",
       "none": "無，在此處設定",
       "address": "開啟",
       "auto": "自動，在家或外出",
       "autoHelp": "在家庭網路中自動開啟內網位址，其他地方則開啟另一個位址。",
       "first": "第一個位址（{{label}}）",
       "saveAs": "儲存為應用",
-      "saveAsHelp": "把此方塊放入目錄，這樣任何看板都可以使用。此後方塊會跟隨它。",
+      "saveAsHelp": "把此捷徑放入目錄，這樣任何看板都可以使用。此後捷徑會跟隨它。",
       "untitled": "應用",
       "firstLabel": "主要",
       "titleHelp": "留空：使用應用的名稱。",
       "linkFollows": "留空：使用應用的位址。此處填寫的位址優先。",
       "alias": "簡稱",
-      "aliasHelp": "可從位址列開啟此方塊：{{address}}。留空則取自名稱。小寫字母、數字和連字元。"
+      "aliasHelp": "可從位址列開啟此捷徑：{{address}}。留空則取自名稱。小寫字母、數字和連字元。"
     },
     "look": {
       "title": "顏色",
@@ -1279,7 +1279,7 @@
       "fromIcon": "來自圖示",
       "own": "自訂顏色",
       "ownHex": "自訂顏色，格式 #rrggbb",
-      "help": "清單中的顏色跟隨主題以及淺色或深色。自訂顏色保持不變。當機的卡片會保留紅色邊框。",
+      "help": "清單中的顏色跟隨配色以及淺色或深色。自訂顏色保持不變。當機的卡片會保留紅色邊框。",
       "effect": "顏色的顯示方式",
       "effects": {
         "frame": "邊框",
@@ -1307,7 +1307,7 @@
       "showRed": "變紅時仍然顯示",
       "showRedHelp": "出問題時你會看手機。"
     },
-    "keyTaken": "按鍵 {{key}} 在此看板上已經用於開啟 {{name}}。每個按鍵只能開啟一個方塊；請另選一個，或不設定。"
+    "keyTaken": "按鍵 {{key}} 在此看板上已經用於開啟 {{name}}。每個按鍵只能開啟一個捷徑；請另選一個，或不設定。"
   },
   "library": {
     "title": "新增小元件",
@@ -1370,7 +1370,7 @@
     "gotIt": "知道了"
   },
   "about": {
-    "tagline": "你的家庭實驗室即時儀表盤：所有服務集中在一個看板上，有重要的數字，也有可以直接操作的按鈕。",
+    "tagline": "你的家庭實驗室即時儀表板：所有服務集中在一個看板上，有重要的數字，也有可以直接操作的按鈕。",
     "thisInstallation": "本安裝",
     "project": "專案",
     "source": "原始碼",
@@ -1393,7 +1393,7 @@
     "thanks": "致謝",
     "thanksIntro": "nexdeck 建立在他人的工作之上。下面的內容有些是出於禮貌，有些是他們的條款。",
     "forerunners": "先行者",
-    "forerunnersNote": "Homarr、Homepage 和 Glance 展示了家庭實驗室儀表盤可以是什麼樣子。nexdeck 走了自己的路，但起點是他們的作品。",
+    "forerunnersNote": "Homarr、Homepage 和 Glance 展示了家庭實驗室儀表板可以是什麼樣子。nexdeck 走了自己的路，但起點是他們的作品。",
     "icons": "圖示",
     "iconsNote": "Dashboard Icons 提供服務的 Logo，Lucide 提供繪製的符號。兩者都經由伺服器提供，因此瀏覽器不會與內容分發網路通訊。",
     "dataSources": "資料",
@@ -1696,7 +1696,7 @@
     "copied_other": "{{count}} 張卡片已複製到 {{page}}。",
     "copyHeldLeft_one": "{{name}} 的一張卡片沒有複製，因為你自己無法把它新增到那裡。",
     "copyHeldLeft_other": "{{name}} 的 {{count}} 張卡片沒有複製，因為你自己無法把它們新增到那裡。",
-    "copyKeyDropped": "{{name}} 的副本沒有按鍵：{{key}} 已經用於開啟看板上的一個方塊。",
+    "copyKeyDropped": "{{name}} 的副本沒有按鍵：{{key}} 已經用於開啟看板上的一個捷徑。",
     "selected_one": "已選中 {{count}} 張卡片。拖動其中一張或用方向鍵一起移動；按 Esc 鬆開。",
     "selected_other": "已選中 {{count}} 張卡片。拖動其中一張或用方向鍵一起移動；按 Esc 鬆開。",
     "undo": "撤銷",
@@ -1726,14 +1726,14 @@
   },
   "imports": {
     "title": "來自 Homepage 或 Homarr",
-    "help": "貼上或選擇你現在使用的儀表盤的檔案。在建立任何內容之前，你會先看到將要建立的內容。",
+    "help": "貼上或選擇你現在使用的儀表板的檔案。在建立任何內容之前，你會先看到將要建立的內容。",
     "source": "來源",
     "sources": {
       "homepage": "Homepage",
       "homarr": "Homarr"
     },
     "pick": "選擇檔案…",
-    "servicesHelp": "每個分組會變成一個分割槽或一個頁面，由你接下來選擇。帶有 nexdeck 認識的小元件的服務會變成連線和卡片，其他的則變成方塊。",
+    "servicesHelp": "每個分組會變成一個區段或一個頁面，由你接下來選擇。帶有 nexdeck 認識的小元件的服務會變成連線和卡片，其他的則變成捷徑。",
     "homarrConfig": "設定（JSON）",
     "homarrHelp": "Homarr 0.15 及以前把看板儲存在 data/configs 中。Homarr 1.0 及以後把看板儲存在資料庫中，這裡無法讀取。",
     "look": "顯示將要建立的內容",
@@ -1744,10 +1744,10 @@
     "name": "新看板的名稱",
     "arrangement": "分組變成",
     "arrangements": {
-      "sections": "同一頁面上的分割槽",
+      "sections": "同一頁面上的區段",
       "pages": "每組一個頁面"
     },
-    "arrangementHelp": "分割槽把所有內容放在同一個畫面上，每個分組位於一個標題之下，與另一個儀表盤的顯示方式相同。頁面則一次顯示一個分組。",
+    "arrangementHelp": "區段把所有內容放在同一個畫面上，每個分組位於一個標題之下，與另一個儀表板的顯示方式相同。頁面則一次顯示一個分組。",
     "connections": "連線",
     "create": "建立",
     "useExisting": "使用 {{name}}",
@@ -1833,17 +1833,17 @@
   },
   "apps": {
     "title": "應用",
-    "lead": "只需設定一次應用，就可以把它作為方塊放到任何看板上。在這裡更改位址，所有方塊都會跟隨。",
-    "none": "還沒有應用。請在這裡新增，或者在應用方塊的設定中把它儲存為應用。",
+    "lead": "只需設定一次應用，就可以把它作為捷徑放到任何看板上。在這裡更改位址，所有捷徑都會跟隨。",
+    "none": "還沒有應用。請在這裡新增，或者在應用捷徑的設定中把它儲存為應用。",
     "add": "新增應用",
     "edit": "編輯應用",
     "editNamed": "編輯 {{name}}",
     "delete": "刪除應用",
     "deleteNamed": "刪除 {{name}}？",
-    "deleteBody_one": "{{count}} 個方塊跟隨它。它們會保留，成為獨立的方塊，沿用現在顯示的名稱、圖示和位址。",
-    "deleteBody_other": "{{count}} 個方塊跟隨它。它們會保留，成為獨立的方塊，沿用現在顯示的名稱、圖示和位址。",
-    "tiles_one": "{{count}} 個方塊",
-    "tiles_other": "{{count}} 個方塊",
+    "deleteBody_one": "{{count}} 個捷徑跟隨它。它們會保留，成為獨立的捷徑，沿用現在顯示的名稱、圖示和位址。",
+    "deleteBody_other": "{{count}} 個捷徑跟隨它。它們會保留，成為獨立的捷徑，沿用現在顯示的名稱、圖示和位址。",
+    "tiles_one": "{{count}} 個捷徑",
+    "tiles_other": "{{count}} 個捷徑",
     "name": "名稱",
     "icon": "圖示",
     "description": "說明",
@@ -1857,7 +1857,7 @@
     "home": "在家",
     "away": "外出",
     "notSet": "未設定",
-    "automaticHelp": "設定了其中一個後，方塊就可以自動開啟對應位址：在「系統」「家庭網路」中指定的家庭網路內開啟在家用的位址，其他地方開啟另一個。",
+    "automaticHelp": "設定了其中一個後，捷徑就可以自動開啟對應位址：在「系統」「家庭網路」中指定的家庭網路內開啟在家用的位址，其他地方開啟另一個。",
     "deleteThis": "刪除 {{name}}"
   },
   "topology": {
@@ -1974,13 +1974,13 @@
     "problems": {
       "no_integration": "此頁面的 UniFi 連線已不存在。",
       "integration_disabled": "此頁面的 UniFi 連線已關閉。",
-      "auth_failed": "UniFi 主控台拒絕了 API 金鑰或密碼。",
-      "unreachable": "無法連線到 UniFi 主控台。",
-      "no_devices": "主控台沒有報告任何裝置。",
-      "http_error": "UniFi 主控台傳回了錯誤。",
-      "not_json": "UniFi 主控台傳回的是頁面而不是資料。",
+      "auth_failed": "UniFi 控制台拒絕了 API 金鑰或密碼。",
+      "unreachable": "無法連線到 UniFi 控制台。",
+      "no_devices": "控制台沒有報告任何裝置。",
+      "http_error": "UniFi 控制台傳回了錯誤。",
+      "not_json": "UniFi 控制台傳回的是頁面而不是資料。",
       "missing_credentials": "該連線既沒有 API 金鑰，也沒有使用者名稱和密碼。",
-      "unexpected": "讀取主控台時意外失敗。"
+      "unexpected": "讀取控制台時意外失敗。"
     },
     "hints": {
       "no_integration": "請刪除該頁面，然後用另一個連線重新新增。",
@@ -1989,7 +1989,7 @@
       "unreachable": "請檢查連線的位址和網路。",
       "no_devices": "請檢查連線的站點。",
       "http_error": "「設定」「連線」中的連線測試會提供更多資訊。",
-      "not_json": "請使用 https:// 和主控台自己的位址，不帶埠。",
+      "not_json": "請使用 https:// 和控制台自己的位址，不帶埠。",
       "missing_credentials": "Network 9.0 及更新版本在「設定」「控制平面」「整合」中提供 API 金鑰。",
       "unexpected": "詳細資訊見伺服器日誌。"
     },
@@ -2078,7 +2078,7 @@
       "pill": "膠囊",
       "round": "圓形",
       "chip": "標籤",
-      "tile": "方塊",
+      "tile": "捷徑",
       "slider": "滑塊",
       "dial": "旋鈕",
       "valve": "閥頭",
@@ -2151,7 +2151,7 @@
       "pill": "膠囊",
       "round": "圓形",
       "chip": "標籤",
-      "tile": "方塊",
+      "tile": "捷徑",
       "slider": "滑塊",
       "ring": "圓環",
       "rocker": "蹺板",
@@ -2304,7 +2304,7 @@
       "contactStyles": {
         "pill": "膠囊",
         "chip": "標籤",
-        "tile": "方塊",
+        "tile": "捷徑",
         "window": "窗戶圖示",
         "door": "門圖示"
       },
@@ -2314,7 +2314,7 @@
       },
       "readingStyles": {
         "pill": "膠囊",
-        "tile": "氣候方塊",
+        "tile": "氣候捷徑",
         "thermometer": "溫度計",
         "ring": "溼度環",
         "rooms": "房間清單"
@@ -2327,14 +2327,14 @@
       "coverStyles": {
         "pill": "膠囊",
         "chip": "標籤",
-        "tile": "方塊",
+        "tile": "捷徑",
         "window": "窗戶圖示",
         "slider": "豎向滑塊",
         "tilt": "葉片"
       },
       "sceneStyles": {
         "pill": "膠囊",
-        "tile": "方塊"
+        "tile": "捷徑"
       },
       "switchStyles": {
         "pill": "膠囊",
@@ -2342,7 +2342,7 @@
         "rocker": "蹺板",
         "toggle": "撥動開關",
         "chip": "標籤",
-        "tile": "方塊"
+        "tile": "捷徑"
       }
     },
     "rename": "自己的名稱",
@@ -2404,7 +2404,7 @@
       "tap": "點按",
       "stop": "停止 {{name}}",
       "remove": "移除場景",
-      "colour": "方塊顏色",
+      "colour": "捷徑顏色",
       "notRunning": "未執行。",
       "lastAt": "上次觸發於 {{time}}。",
       "never": "據 Home Assistant 所知，尚未觸發過。",
@@ -2512,9 +2512,9 @@
     "seconds_other": "{{count}} 秒"
   },
   "figures": {
-    "add": "方塊",
-    "library": "關鍵數字方塊",
-    "empty": "還沒有方塊。請開啟卡片設定，選擇顯示數字的卡片。",
+    "add": "捷徑",
+    "library": "關鍵數字捷徑",
+    "empty": "還沒有捷徑。請開啟卡片設定，選擇顯示數字的卡片。",
     "emptyEditing": "把帶數字的卡片拖到這裡，或在設定中選擇卡片。"
   },
   "attention": {
@@ -2928,8 +2928,8 @@
         "integration": "整合",
         "cards": "卡片",
         "integrations": "整合",
-        "skin": "造型",
-        "skins": "造型"
+        "skin": "主題",
+        "skins": "主題"
       },
       "allTypes": "所有型別",
       "installed": "已安裝",
@@ -3007,9 +3007,9 @@
         "dropped": "替換 {{name}} 會丟棄這些欄位中儲存的內容，包括機密：{{fields}}。",
         "droppedCheck": "我瞭解這些值會丟失",
         "offeredStranger": "提交者不是這張卡片的作者。帶走之前請先看一看。",
-        "skinAs": "它會成為造型 {{key}}。請在「外觀」中或你的個人資料裡選擇它。",
+        "skinAs": "它會成為主題 {{key}}。請在「外觀」中或你的個人資料裡選擇它。",
         "skinDone": "已安裝。",
-        "toSkins": "前往造型"
+        "toSkins": "前往主題"
       },
       "errors": {
         "checksum_mismatch": "檔案與目錄的校驗和不符。沒有安裝任何內容。",
@@ -3102,17 +3102,17 @@
       },
       "filesWarning": "此項目的一部分無法使用：{{message}}",
       "picturesHelp": "每當顯示卡片時，都會用連線的認證資訊取得。",
-      "skinActs": "造型只改變 nexdeck 的外觀。它不讀取任何內容，也不點選任何按鈕。nexdeck 自己編譯它，它永遠不會觸及登入頁面或存放機密的頁面。",
+      "skinActs": "主題只改變 nexdeck 的外觀。它不讀取任何內容，也不點選任何按鈕。nexdeck 自己編譯它，它永遠不會觸及登入頁面或存放機密的頁面。",
       "skinUpdate": {
         "title": "更新 {{name}}",
-        "lead": "從版本 {{from}} 到 {{to}}。使用此造型的人會立即換上新版本。",
+        "lead": "從版本 {{from}} 到 {{to}}。使用此主題的人會立即換上新版本。",
         "keepMine": "將我在這裡的更改保留為副本",
         "action": "更新",
         "done": "已更新。",
-        "doneCopy": "已更新。你的更改已保留為造型 {{key}}。"
+        "doneCopy": "已更新。你的更改已保留為主題 {{key}}。"
       },
       "searchSkins": "按名稱或作者搜尋",
-      "noMatchSkins": "沒有符合的造型"
+      "noMatchSkins": "沒有符合的主題"
     },
     "share": {
       "button": "在 Card shop 分享",
@@ -3126,7 +3126,7 @@
       "kind": {
         "card": "卡片",
         "integration": "連線",
-        "skin": "造型"
+        "skin": "主題"
       },
       "mode": {
         "new": "Card shop 中的新項目。",
@@ -3247,8 +3247,8 @@
         "recheck": "已儲存。文字沒有變化，所以已請求 Workshop 重新檢查 issue {{number}}。",
         "failed": "已儲存，但未重新發送：{{message}}"
       },
-      "skinTile": "造型。Workshop 會在編輯器的舞臺上以深色和淺色繪製它的圖片。",
-      "leadSkin": "你的造型會以你的 GitHub 名義，作為 Workshop 中的 issue 提交到 Card shop。Workshop 會檢查它，全部通過後會自動加入。你傳送的一切都是公開的，並採用 MIT 授權條款。",
+      "skinTile": "主題。Workshop 會在編輯器的舞臺上以深色和淺色繪製它的圖片。",
+      "leadSkin": "你的主題會以你的 GitHub 名義，作為 Workshop 中的 issue 提交到 Card shop。Workshop 會檢查它，全部通過後會自動加入。你傳送的一切都是公開的，並採用 MIT 授權條款。",
       "descriptionHelpSkin": "用英文寫幾句話說明它的樣子。純文字。"
     }
   },
