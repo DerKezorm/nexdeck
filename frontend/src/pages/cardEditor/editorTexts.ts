@@ -21,6 +21,7 @@ const loaders: Partial<Record<string, () => Promise<{ default: unknown }>>> = {
   pt: () => import('../../i18n/editor.pt.json'),
   ru: () => import('../../i18n/editor.ru.json'),
   zh: () => import('../../i18n/editor.zh.json'),
+  'zh-TW': () => import('../../i18n/editor.zh-TW.json'),
   ja: () => import('../../i18n/editor.ja.json'),
   uk: () => import('../../i18n/editor.uk.json'),
 }

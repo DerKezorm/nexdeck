@@ -1,0 +1,101 @@
+{
+  "diagnosis": {
+    "title": "診斷",
+    "back": "返回",
+    "notFound": "這個服務、容器或虛擬機器已不存在。",
+    "kind": {
+      "integration": "連線",
+      "tile": "應用方塊",
+      "container": "容器",
+      "guest": "虛擬機器"
+    },
+    "state": {
+      "now_bad": "自 {{when}} 起為紅色",
+      "now_warn": "自 {{when}} 起為黃色",
+      "nowOpen_bad": "紅色",
+      "nowOpen_warn": "黃色",
+      "past_bad": "{{from}} 至 {{to}} 為紅色",
+      "past_warn": "{{from}} 至 {{to}} 為黃色",
+      "pastOpen_bad": "自 {{from}} 起曾為紅色",
+      "pastOpen_warn": "自 {{from}} 起曾為黃色",
+      "ok": "最近 30 天一切正常"
+    },
+    "length": {
+      "minutes": "{{minutes}} 分鐘",
+      "hours": "{{hours}} 小時 {{minutes}} 分鐘",
+      "days": "{{days}} 天 {{hours}} 小時"
+    },
+    "cause": {
+      "now": "很可能是因為 {{name}}",
+      "past": "原因是 {{name}}",
+      "note": "{{name}} 依賴於它，所以它沒有單獨收到通知。",
+      "open": "檢視"
+    },
+    "happened": "發生了什麼",
+    "windowNow": "從兩小時前到現在",
+    "windowPast": "從兩小時前到結束",
+    "windowOk": "最近兩小時",
+    "nothingHappened": "這段時間內沒有任何記錄。",
+    "via": "依賴於：{{name}}",
+    "began": "{{time}} · 開始",
+    "ended": "{{time}} · 結束",
+    "readOn": "在事件記錄中繼續檢視",
+    "checksTitle": "檢查與卡片",
+    "checkOk": "有回應",
+    "checkUnknown": "尚未檢查",
+    "checkDown": "自 {{when}} 起當機",
+    "checkOff": "已關閉",
+    "noCards": "沒有卡片顯示這一項。",
+    "log": {
+      "title": "日誌",
+      "show": "顯示日誌",
+      "help": "讀取 {{engine}} 上 {{container}} 的最後 100 行。密碼、token 和金鑰會被遮蓋。",
+      "from": "{{engine}} 上的 {{container}} · {{count}} 行 · 讀取於 {{time}}",
+      "again": "重新讀取",
+      "hide": "隱藏",
+      "empty": "日誌為空。",
+      "why": {
+        "no_container": "沒有找到對應的容器，因此無法讀取日誌。日誌來自 Docker、Portainer 和 Synology 的容器。",
+        "no_logs": "{{engine}} 不提供容器日誌。",
+        "demo": "{{engine}} 屬於示範環境，沒有真實日誌。"
+      }
+    },
+    "ask": {
+      "title": "向 nexdeck 提問",
+      "help": "聊天會以此頁面作為起點。",
+      "button": "解釋一下",
+      "off": "請在「系統」「助手」中開啟助手，才能就此頁面提問。",
+      "question_now": "{{name}} 為什麼出問題了？",
+      "question_past": "{{name}} 發生了什麼？",
+      "question_ok": "{{name}} 還好嗎？"
+    },
+    "hangs": {
+      "title": "依賴於",
+      "nothing": "不依賴 nexdeck 已知的任何內容。",
+      "this": "此服務",
+      "carries": "依賴它的專案",
+      "open": "診斷",
+      "down": "當機",
+      "up": "執行中"
+    },
+    "runbook": {
+      "title": "執行手冊",
+      "empty": "還沒有執行手冊。把下次有用的做法記下來，或者連結到一份指南。",
+      "write": "編寫執行手冊",
+      "edit": "編輯",
+      "text": "該怎麼做",
+      "link": "連結到更詳細的指南（可選）",
+      "hint": "Markdown：用 1. 或 - 建立清單，**粗體**，`程式碼`。",
+      "save": "儲存",
+      "cancel": "取消",
+      "by": "{{user}}，{{when}}",
+      "badLink": "連結必須以 http:// 或 https:// 開頭。"
+    },
+    "buttons": {
+      "title": "按鈕",
+      "none": "沒有按鈕：nexdeck 無法自行重新啟動它。",
+      "from": "來自卡片 {{card}}。每個按鈕都會先確認，並說明會影響什麼。",
+      "done": "{{label}}：已完成。"
+    }
+  }
+}

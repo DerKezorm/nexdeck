@@ -79,7 +79,7 @@ const en = file('en')!
 describe('language files', () => {
   it('exist for every language on offer, and only for those', () => {
     const present = Object.keys(FILES)
-      .map((path) => path.match(/^\.\/([a-z]{2})\.json$/)?.[1])
+      .map((path) => path.match(/^\.\/([a-z]{2}(?:-[A-Z]{2})?)\.json$/)?.[1])
       .filter((code): code is string => Boolean(code))
     expect(present.sort()).toEqual(Object.keys(LANGUAGES).sort())
   })

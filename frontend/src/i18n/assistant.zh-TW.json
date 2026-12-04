@@ -1,0 +1,102 @@
+{
+  "assistant": {
+    "mayShareValues": "可以為這一份草稿附上 {{integration}}（{{path}}）的範例值嗎？",
+    "valuesLeave": "這些值會發送給服務商。其中可能包含姓名、位址或其他隱私資訊。",
+    "valuesStay": "這些值只留在家庭網路內。",
+    "allowValues": "允許用於此草稿",
+    "deniedValues": "不會附帶任何值。我只根據欄位名稱和型別起草卡片。",
+    "allowedValuesFollowUp": "好的，你可以為這份草稿傳送 {{integration}} 的範例值。",
+    "draft": {
+      "open": "在編輯器中開啟",
+      "untitled": "草稿",
+      "sentValues": "該服務的範例值已一併傳送，因為你為這次請求允許了。",
+      "sentNoValues": "只有該服務的欄位名稱和型別傳送給了服務商，沒有任何值。",
+      "keeps": "草稿會保留到本次對話結束，最長 {{days}} 天。在編輯器中儲存之前，不會儲存任何內容。"
+    },
+    "new": "新對話",
+    "history": "歷史",
+    "hello": "你想了解什麼？",
+    "helloHelp": "我會讀取你的卡片狀態、事件記錄和故障記錄。我從不自己點按鈕，只會把按鈕展示給你。",
+    "suggest": {
+      "wrong": "現在有什麼異常嗎？",
+      "night": "昨晚發生了什麼？",
+      "changed": "今天有什麼變化？"
+    },
+    "placeholder": "詢問你的家庭實驗室…",
+    "question": "問題",
+    "send": "傳送",
+    "thinking": "查詢中…",
+    "empty": "沒有收到回答。",
+    "refused": "服務商拒絕回答。請換個方式提問。",
+    "privacy": {
+      "anthropic": "問題以及 nexdeck 查到的內容會發送給 Anthropic。你的連線的金鑰和密碼永遠不會發送。",
+      "out": "問題以及 nexdeck 查到的內容會離開本地網路。你的連線的金鑰和密碼永遠不會發送。",
+      "home": "只留在家庭網路內。"
+    },
+    "notSet": "尚未設定服務商",
+    "notSetHelp": "在「系統」「助手」中可以選擇 Claude，或者 OpenAI 格式的服務，例如家庭網路內的 Ollama。預設關閉，且只有管理員可見。",
+    "setUp": "前往「系統」設定",
+    "mayReadLog": "可以讀取 {{container}} 日誌的最後幾行嗎？",
+    "logLeaves": "這些內容會發送給服務商。日誌行中可能包含位址、姓名或 token。",
+    "logStays": "這些內容只留在家庭網路內。",
+    "allow": "允許讀取",
+    "deny": "不允許",
+    "allowed": "已為本次對話允許。",
+    "denied": "未讀取。沒有日誌，我只能看到出了問題，看不到原因。",
+    "allowedFollowUp": "好的，讀取 {{container}} 的日誌。",
+    "reallySure": "確定嗎？從這裡無法撤銷。",
+    "reallyDo": "是，{{label}}",
+    "ran": "已完成：{{message}} 日誌會記錄這是在聊天中點選的。",
+    "cancelled": "已取消，什麼都沒有發生。",
+    "day": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "week": "本週",
+      "older": "更早"
+    },
+    "noHistory": "還沒有對話。",
+    "keep": "對話在最後一次提問後保留 {{days}} 天，之後會被刪除。",
+    "forget": "刪除 {{title}}",
+    "forgetAll": "刪除所有對話",
+    "forgetAllBody": "你的所有對話都會被刪除，且無法恢復。",
+    "error": {
+      "off": "助手已不再設定。管理員可以在「系統」中重新開啟。",
+      "auth": "服務商拒絕了該金鑰。請在「系統」「助手」中檢查。",
+      "rate_limited": "服務商繁忙，或已達到帳號的限額。請一分鐘後重試。",
+      "unreachable": "無法連線到服務商。",
+      "busy": "仍在回答上一個問題。",
+      "model": "服務商不認識這個模型或位址。",
+      "provider": "服務商傳回了錯誤。",
+      "no_list": "此服務沒有列出模型，請直接輸入模型名稱。"
+    }
+  },
+  "settings": {
+    "assistant": {
+      "title": "詢問 nexdeck",
+      "help": "鈴鐺旁邊的聊天視窗，根據你的卡片、事件記錄和故障記錄回答問題，並把按鈕擺在你面前，而不是替你點選。僅限管理員。",
+      "provider": "服務商",
+      "off": "關閉",
+      "anthropic": "Claude（Anthropic）",
+      "openai": "OpenAI 格式（OpenAI、Ollama、LM Studio …）",
+      "address": "位址",
+      "addressHelp": "到 /v1 為止，例如 http://ollama:11434/v1 或 https://api.openai.com/v1。",
+      "model": "模型",
+      "modelHelpClaude": "聊天用 Sonnet 就夠了，費用只是 Opus 的一小部分。留空則使用 claude-sonnet-5-5。",
+      "modelHelpOpenai": "載入清單，或直接輸入名稱。模型必須支援呼叫工具，例如 qwen3 或 llama3.1。",
+      "key": "API 金鑰",
+      "keyHelpOpenai": "Ollama 和 LM Studio 不需要。",
+      "keyKept": "已儲存一個金鑰；輸入新金鑰可替換",
+      "removeKey": "刪除已儲存的金鑰",
+      "leaves": "問題以及 nexdeck 為回答而查到的內容會離開本地網路：卡片狀態、事件記錄，以及你允許後的日誌行。你的連線的金鑰和密碼永遠不會發送。",
+      "stays": "此位址在家庭網路內：問題以及 nexdeck 查到的內容都留在本地。",
+      "unknown": "儲存後，這裡會顯示該位址是否在家庭網路內。",
+      "who": "只有管理員能看到聊天。對話保留 30 天。助手從不點選按鈕：它只會展示按鈕和可能影響的範圍，由你來點選。",
+      "test": "儲存並測試",
+      "testCosts": "測試會提一個簡短的問題，消耗少量 token。",
+      "testOk": "{{model}} 有回應。",
+      "loadModels": "載入模型",
+      "vision": "模型能理解圖片",
+      "visionHelp": "啟用後，造型編輯器會向它展示舞臺，讓它看到自己做出的效果。Claude 始終支援；Ollama 的模型只有部分支援（llava、qwen-vl、gemma3）。"
+    }
+  }
+}

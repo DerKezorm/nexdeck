@@ -199,7 +199,9 @@ export const PATTERNS: Record<string, Pattern[]> = {
 }
 
 function language(): string {
-  return (i18next.language || 'en').split('-')[0]
+  const code = i18next.language || 'en'
+  // zh-TW has tables of its own; any other code with a region reads the tables of its language.
+  return code in bundles ? code : code.split('-')[0]
 }
 
 /** Translate one server text; unknown texts come back unchanged. */

@@ -1,0 +1,170 @@
+{
+  "mcp": {
+    "nav": "外部 AI（MCP）",
+    "palette": "MCP 金鑰",
+    "group": {
+      "read": "讀取",
+      "act": "卡片操作",
+      "admin": "管理"
+    },
+    "level": {
+      "read": "唯讀",
+      "act": "讀取並操作"
+    },
+    "rights": {
+      "title": "各工具的權限",
+      "allow": "允許",
+      "ask": "先詢問我",
+      "deny": "拒絕",
+      "save": "儲存權限",
+      "for": "{{tool}} 的權限",
+      "why": {
+        "blocked": "管理員已對所有金鑰停用。",
+        "adminOnly": "只有管理員可以使用此工具。",
+        "level": "需要「讀取並操作」級別。"
+      }
+    },
+    "keys": {
+      "title": "外部 AI（MCP）",
+      "help": "金鑰讓 Claude Code 之類的程式可以透過 MCP 檢視你的看板。每個金鑰有自己的級別、自己的看板範圍和每個工具的權限。金鑰只在建立時顯示一次。",
+      "off": "此安裝未啟用 MCP。只有管理員可以啟用。",
+      "offAdmin": "此安裝未啟用 MCP。",
+      "offAdminLink": "請在「系統」中啟用。",
+      "created": "這是你的金鑰，只顯示一次。",
+      "claudeCode": "用於 Claude Code",
+      "json": "JSON 格式，用於其他程式",
+      "copyLine": "複製：{{what}}",
+      "copied": "我已複製",
+      "connected": "已連線的程式",
+      "revoked": "已撤銷",
+      "expired": "已過期",
+      "revokeKey": "撤銷 {{name}}",
+      "boardsAll": "你能看到的所有看板，包括以後新增的",
+      "boardsSome": "看板：{{names}}",
+      "lastUsed": "最近使用 {{when}}",
+      "neverUsed": "從未使用",
+      "expiresOn": "{{date}} 到期",
+      "noExpiry": "永不過期",
+      "revokeTitle": "撤銷此金鑰？",
+      "revokeBody": "「{{name}}」將立即失效，且無法撤銷。",
+      "revoke": "撤銷",
+      "tokensHint": "Claude Code 之類的程式透過 MCP 連線，使用各自的金鑰："
+    },
+    "form": {
+      "name": "金鑰名稱",
+      "namePlaceholder": "我筆記本上的 Claude Code",
+      "level": "級別",
+      "levelHelp": {
+        "read": "程式可以檢視卡片、事件記錄和歷史。",
+        "act": "程式還可以請求點選卡片按鈕。每次點選都由你在鈴鐺中答覆，除非你允許某個工具無需詢問。危險按鈕始終會詢問。"
+      },
+      "expires": "有效期",
+      "never": "永不",
+      "days": "{{days}} 天后",
+      "boards": "看板",
+      "boardsAll": "我能看到的所有看板，包括以後新增的",
+      "boardsPick": "僅限這些看板",
+      "create": "建立金鑰"
+    },
+    "admin": {
+      "title": "外部 AI（MCP）",
+      "help": "Claude Code 之類的程式可以透過 MCP 讀取你的看板，並在獲得批准後點選卡片按鈕。啟用之前保持關閉。",
+      "allowed": "允許 MCP",
+      "allowedHelp": "關閉時，所有金鑰都無效，端點的回應就像不存在一樣。",
+      "maxLevel": "最高級別",
+      "maxLevelHelp": "任何金鑰都不能超過它，已有的金鑰也一樣。",
+      "oauth": "允許聯結器",
+      "oauthHelp": "Claude 之類的程式可以請求已登入的使用者授權，而不必分配金鑰。",
+      "blocked": "已停用的工具",
+      "blockedHelp": "被停用的工具對所有金鑰都消失：不會列出，回應就像不存在這個工具。",
+      "keysTitle": "所有金鑰",
+      "keysHelp": "所有帳號的金鑰。撤銷後立即失效。",
+      "noKeys": "還沒有金鑰。",
+      "revokeKey": "撤銷 {{name}}",
+      "revokeBody": "{{user}} 的「{{name}}」將立即失效，且無法撤銷。"
+    },
+    "request": {
+      "title": "批准請求",
+      "heading": "{{program}} 請求點選一個按鈕",
+      "help": "在你答覆之前什麼都不會發生。「允許」會嚴格執行下方所示的內容。請求在十分鐘後失效。",
+      "helpDone": "此請求已處理。",
+      "gone": "此請求不存在。",
+      "back": "返回通知",
+      "program": "程式",
+      "tool": "工具",
+      "card": "卡片",
+      "board": "看板",
+      "button": "按鈕",
+      "params": "參數",
+      "until": "答覆截止",
+      "impact": "可能影響的範圍",
+      "result": "結果",
+      "danger": "危險按鈕",
+      "allow": "允許",
+      "review": "檢視",
+      "confirmTitle": "允許危險按鈕？",
+      "confirmBody": "{{card}} 上的 {{button}} 可能停止或移除某些內容。你一確認就會執行。",
+      "confirmAllow": "是，點選",
+      "decline": "拒絕",
+      "conflict": "此請求已答覆或已失效。",
+      "status": {
+        "waiting": "等待你的答覆",
+        "approved": "已允許",
+        "declined": "已拒絕",
+        "expired": "已失效",
+        "failed": "已允許，但未成功"
+      },
+      "row": "列",
+      "up": "{{name}}：{{text}}"
+    },
+    "chronicle": {
+      "pressed": "{{before}} 在 {{name}} 上觸發了 {{after}}",
+      "approved": "{{before}} 在 {{name}} 上觸發了 {{after}}，由 {{user}} 批准"
+    },
+    "connect": {
+      "title": "連執行緒式",
+      "heading": "{{program}} 想連線到你的 nexdeck",
+      "help": "該程式會獲得自己的金鑰。它只能看到你在這裡選擇的內容，會出現在「設定」的金鑰清單中，你可以隨時在那裡撤銷。",
+      "program": "程式",
+      "returnsTo": "返回到",
+      "account": "帳號",
+      "level": "級別",
+      "boards": "看板",
+      "check": "只有在你自己於該程式中發起連線，並且認得它傳回的位址時，才選擇允許。",
+      "allow": "允許",
+      "decline": "拒絕",
+      "sending": "返回程式…",
+      "back": "返回程式",
+      "backHost": "此按鈕會開啟 {{host}}，即該程式註冊的位址。",
+      "error": {
+        "off": "此安裝不允許聯結器。只有管理員可以允許。",
+        "client": "此程式未在這裡註冊。請在程式中重新開始連線。",
+        "redirect": "該程式想返回到一個它沒有註冊的位址。沒有向它傳送任何內容。",
+        "request": "程式的請求不完整，或者是發給另一臺伺服器的。請在程式中重新開始連線。",
+        "guest": "訪客不能連執行緒式。",
+        "session": "請用密碼登入以連執行緒式。",
+        "tooMany": "你的帳號已達到金鑰數量上限。請先在「設定」中撤銷一個。"
+      }
+    },
+    "tool": {
+      "needs_attention": "現在需要關注的內容：黃色和紅色的卡片、失敗的檢查以及未讀的警告。",
+      "find_cards": "按標題、服務、型別或看板查詢卡片。",
+      "card_details": "一張卡片顯示的全部內容：顏色、數字、列以及它提供的按鈕。",
+      "chronicle": "最近發生的事：顏色變化、故障、新版本、重新啟動以及 nexdeck 中的變更。",
+      "metric_history": "卡片上某個數字在最近幾小時的變化。",
+      "diagnosis": "服務出問題的原因，與診斷頁面顯示的一致。",
+      "container_log": "容器日誌的最後幾行，機密資訊已遮蓋。",
+      "press_button": "點選卡片提供的按鈕。除非已允許，否則會先詢問你；危險按鈕始終會詢問。",
+      "request_status": "等待你答覆的點選請求的目前狀態。"
+    },
+    "notice": {
+      "asks": "{{program}} 請求在 {{card}} 上點選 {{button}}",
+      "board": "看板 {{board}}。",
+      "what": "{{button}}（{{row}}）",
+      "pressed": "{{program}}（MCP）點選了 {{card}} 上的 {{button}}",
+      "pressedApproved": "{{program}}（MCP）點選了 {{card}} 上的 {{button}}，由 {{user}} 批准",
+      "failed": "{{program}}（MCP）點選 {{card}} 上的 {{button}} 失敗",
+      "failedApproved": "{{program}}（MCP）點選 {{card}} 上的 {{button}} 失敗，由 {{user}} 批准"
+    }
+  }
+}

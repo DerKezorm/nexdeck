@@ -2,6 +2,7 @@ import { X } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { LANGUAGES } from '../../../i18n'
 import { pathText, readAt, type CardDoc, type CardPath } from '../../../lib/cardDocument'
 import type { CardSuggestion, Condition } from '../../../lib/cardSuggestions'
 import type { CardForm } from '../../../lib/customCards'
@@ -45,10 +46,11 @@ const FORMS: { form: Exclude<CardForm, 'builder'>; glyph: string }[] = [
 const LABEL = 'text-[12px] font-medium text-muted break-words hyphens-auto'
 const SUB = 'text-[12px] uppercase tracking-wide text-faint font-semibold break-words hyphens-auto'
 
-/** The language of the screen, without its region: the language a text of the card is written in. */
+/** The language of the screen, without its region unless nexdeck speaks it with one (zh-TW): the language a text of the card is written in. */
 export function useLanguage(): string {
   const { i18n } = useTranslation()
-  return (i18n.language || 'en').split('-')[0]
+  const code = i18n.language || 'en'
+  return code in LANGUAGES ? code : code.split('-')[0]
 }
 
 const useCard = () => useCardEditor((state) => state.card ?? state.lastValid?.card ?? null)

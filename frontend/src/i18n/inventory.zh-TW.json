@@ -1,0 +1,46 @@
+{
+  "inventory": {
+    "title": "清單",
+    "help": "什麼執行在什麼之上：主機、它們的容器和虛擬機器，以及其上的服務。大約每小時根據位址自動發現一次；nexdeck 僅憑名稱猜測的內容，要等你確認。某項當機時，執行在其上的內容會合併為一條訊息通知，對應卡片會說明原因。",
+    "refresh": "立即查詢",
+    "refreshing": "查詢中…",
+    "list": "清單",
+    "map": "拓撲圖",
+    "suggestions": "待確認",
+    "suggestion": "{{child}} 很可能執行在 {{parent}} 上",
+    "yes": "是",
+    "no": "否",
+    "unplaced": "未歸屬",
+    "unplacedHelp": "nexdeck 不知道這些執行在什麼之上。請選擇它們的執行位置，或者保持原樣。",
+    "origin": {
+      "auto": "已發現",
+      "manual": "手動新增",
+      "suggested": "已確認"
+    },
+    "down": "當機",
+    "remove": "移除 {{name}}",
+    "empty": "還沒有發現任何內容。請新增 Docker、Portainer、Synology 或 Proxmox 連線，然後再次查詢。",
+    "kind": {
+      "integration": "連線",
+      "tile": "應用方塊",
+      "container": "容器",
+      "guest": "虛擬機器或 LXC"
+    },
+    "runsOn": "執行於 / 依賴",
+    "runsOnHelp": "它正常工作所依賴的內容。依賴項當機時，它自己不會單獨收到通知，其卡片會說明原因。",
+    "pick": "新增…",
+    "nothing": "暫無",
+    "mapHelp": "每臺機器一欄，下方是它的容器和虛擬機器，旁邊是各自執行的內容。點選名稱可檢視診斷；紅色表示當機，虛線表示僅為待確認。",
+    "diagnose": "診斷",
+    "suggestionContainer": "{{child}} 很可能執行在 {{host}} 上的容器 {{name}} 中",
+    "suggestionGuest": "{{child}} 很可能執行在 {{host}} 上的 {{name}} 中",
+    "tileOf": "{{name}}（應用方塊）",
+    "proposedMark": "待確認",
+    "withTile": "+ 應用方塊",
+    "showAll": "顯示所有容器（{{count}} 個無內容）",
+    "onlyUsed": "僅顯示有服務的容器",
+    "direct": "直接在機器上",
+    "loose": "未歸屬",
+    "nothingKnown": "{{count}} 個容器或虛擬機器，未發現其中執行任何內容"
+  }
+}
