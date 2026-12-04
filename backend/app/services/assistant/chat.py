@@ -33,7 +33,7 @@ MAX_ROUNDS = 8
 MAX_HISTORY = 60
 KEEP_DAYS = 30
 
-LANGUAGES = {"de": "German", "en": "English", "es": "Spanish", "fr": "French", "it": "Italian", "nl": "Dutch", "pl": "Polish", "pt": "Brazilian Portuguese", "ru": "Russian", "zh": "Simplified Chinese", "ja": "Japanese", "uk": "Ukrainian"}
+LANGUAGES = {"de": "German", "en": "English", "es": "Spanish", "fr": "French", "it": "Italian", "nl": "Dutch", "pl": "Polish", "pt": "Brazilian Portuguese", "ru": "Russian", "zh": "Simplified Chinese", "zh-TW": "Traditional Chinese (Taiwan)", "ja": "Japanese", "uk": "Ukrainian"}
 
 SYSTEM = """You are the assistant inside nexdeck, a self-hosted dashboard for a homelab. An administrator asks you about their services, servers and network.
 
@@ -49,7 +49,9 @@ Keep answers short: a few sentences or a short list. Name times as the person re
 
 
 def system_for(user: User) -> str:
-    return SYSTEM.replace("{language}", LANGUAGES.get((user.locale or "en").split("-")[0], "English"))
+    locale = user.locale or "en"
+    # zh-TW has a name of its own; any other code with a region is named by its language.
+    return SYSTEM.replace("{language}", LANGUAGES.get(locale) or LANGUAGES.get(locale.split("-")[0], "English"))
 
 
 def transcript(db: Session, conversation: Conversation) -> list[dict[str, Any]]:

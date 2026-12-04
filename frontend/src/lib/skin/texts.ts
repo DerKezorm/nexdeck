@@ -18,6 +18,7 @@ const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   pt: () => import('../../i18n/skins.pt.json'),
   ru: () => import('../../i18n/skins.ru.json'),
   zh: () => import('../../i18n/skins.zh.json'),
+  'zh-TW': () => import('../../i18n/skins.zh-TW.json'),
   ja: () => import('../../i18n/skins.ja.json'),
   uk: () => import('../../i18n/skins.uk.json'),
 }

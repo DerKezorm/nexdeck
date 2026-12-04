@@ -1,0 +1,141 @@
+{
+  "oidc": {
+    "login": {
+      "button": "使用 {{name}} 登入",
+      "or": "或",
+      "operator": "以管理員身分使用密碼登入"
+    },
+    "invite": {
+      "button": "使用 {{name}} 繼續"
+    },
+    "admin": {
+      "signInTitle": "登入",
+      "password": "密碼登入",
+      "passwordHint": "關閉：只有服務商才能讓人登入。你作為管理員始終可以使用密碼。",
+      "address": "公開網址",
+      "addressHint": "人們造訪 {{app}} 所用的網址。邀請、服務商和郵件中的連結都使用它。",
+      "addressChangeConfirm": "authentik 仍然記著重新導向網址 {{address}}。儲存後，只有再次點選「一步設定 authentik」下的按鈕，透過 authentik 登入才能恢復正常。",
+      "addressChangeHand_one": "對於手動錄入的 {{count}} 個服務商，請自行在那裡修改重新導向網址。",
+      "addressChangeHand_other": "對於手動錄入的 {{count}} 個服務商，請自行在那裡修改重新導向網址。",
+      "providersTitle": "登入服務商",
+      "providersText": "任何支援 OpenID Connect 的服務商：authentik、Microsoft Entra ID、Keycloak、Authelia、Pocket ID。每個服務商都會在登入頁上有一個按鈕。",
+      "empty": "還沒有服務商。請在下方一步設定 authentik，或手動新增服務商。",
+      "add": "新增服務商",
+      "edit": "編輯",
+      "remove": "移除",
+      "removeConfirm_one": "移除「{{name}}」？{{count}} 個帳號將失去關聯，其中 {{only}} 個帳號只能透過它登入。",
+      "removeConfirm_other": "移除「{{name}}」？{{count}} 個帳號將失去關聯，其中 {{only}} 個帳號只能透過它登入。",
+      "active": "開",
+      "inactive": "關",
+      "managed": "透過 authentik 設定",
+      "label": "按鈕上的名稱",
+      "slug": "簡稱",
+      "slugHint": "重新導向網址的一部分，之後不能更改。",
+      "issuer": "Issuer",
+      "issuerHint": "authentik：https://auth.example.com/application/o/{{slug}}/。Microsoft Entra ID：https://login.microsoftonline.com/TENANT-ID/v2.0，多租戶請用 common 或 organizations。Entra 只接受 https 重新導向網址（localhost 除外），並且只在可選宣告 email 中提供電子郵件網址。",
+      "clientId": "Client ID",
+      "secret": "Client secret",
+      "secretKept": "已儲存，留空則保持不變",
+      "redirect": "提供給服務商的重新導向網址",
+      "enabled": "開啟",
+      "autoCreate": "新使用者自動獲得帳號",
+      "autoCreateHint": "關閉：只有受邀的使用者和已關聯的帳號才能透過此服務商登入。開啟：在服務商處有帳號的人，在這裡會自動成為成員。",
+      "trustsSecondFactor": "由服務商自行檢查第二道驗證",
+      "trustsSecondFactorHint": "關閉：在這裡設定了第二道驗證的使用者，透過服務商登入後會被要求輸入驗證碼。",
+      "scopes": "Scopes",
+      "issuerChangeConfirm_one": "更換 Issuer 就相當於另一個服務商。之後 {{count}} 個帳號需要重新關聯。",
+      "issuerChangeConfirm_other": "更換 Issuer 就相當於另一個服務商。之後 {{count}} 個帳號需要重新關聯。"
+    },
+    "authentik": {
+      "title": "一步設定 authentik",
+      "text": "使用可建立應用的 API token，{{app}} 會自行在 authentik 中設定服務商和應用。該 token 僅用於此，不會被儲存。",
+      "url": "authentik 的網址",
+      "token": "API token",
+      "run": "設定",
+      "blueprint": "改為下載 Blueprint",
+      "asking": "請稍候，正在詢問 authentik。最多可能需要 20 秒。",
+      "noAddress": "還沒有公開網址。你現在透過下面這個網址存取 {{app}}，登入後 authentik 會跳回這裡：",
+      "adopt": "使用並設定",
+      "adoptOnly": "僅使用",
+      "proxyWarning": "伺服器收到的請求網址是 {{address}}。如果 {{app}} 執行在代理之後，代理必須傳遞協定（X-Forwarded-Proto），並且 {{app}} 必須信任它（受信任代理的設定，見文件）。",
+      "stale": "authentik 仍然記著舊的重新導向網址 {{address}}。在你用 token 再次點選按鈕之前，透過 authentik 登入無法使用。",
+      "step": {
+        "reached": "連線 authentik",
+        "signingKey": "簽名金鑰",
+        "mapping": "名稱和網址的對映",
+        "provider": "服務商",
+        "application": "應用",
+        "filled": "此處的設定",
+        "binding": "僅限你的帳號"
+      },
+      "why": {
+        "unreachable": "無法透過此網址存取 authentik。請檢查網址，以及 {{app}} 能否存取該網路。",
+        "unusable": "此網址無法使用。請檢查寫法。",
+        "token": "authentik 不接受該 token（回應 {{status}}）。請檢查它是否有效，是否具備所需權限。",
+        "malformed": "該 token 含有 token 中不會出現的字元。請重新從 authentik 複製一次。",
+        "answered": "此網址有回應，但不是預期的 authentik（回應 {{status}}）。請檢查網址；完整的回應在日誌中。",
+        "slug": "{{app}} 會給應用設定的每個 slug，在 authentik 中都已屬於另一個應用。請在那裡重新命名 {{app}} 服務商後重試。",
+        "coupled": "{{app}} 處於耦合狀態時，登入透過耦合完成。請先解除耦合，再在這裡設定 authentik。",
+        "issuer_change_one": "這是與之前不同的 authentik，因此 Issuer 也不同。之後 {{count}} 個帳號需要重新關聯。",
+        "issuer_change_other": "這是與之前不同的 authentik，因此 Issuer 也不同。之後 {{count}} 個帳號需要重新關聯。",
+        "public_url_needed": "{{app}} 還沒有公開網址。請使用建議的網址，{{app}} 會用它來設定 authentik。"
+      }
+    },
+    "account": {
+      "title": "登入服務商",
+      "text": "將你的帳號關聯到某個服務商，之後也可以在那裡登入。需要用密碼確認是你本人。",
+      "linked": "已關聯",
+      "notLinked": "未關聯",
+      "link": "關聯",
+      "unlink": "取消關聯",
+      "only": "此帳號只能透過 {{name}} 登入。"
+    },
+    "error": {
+      "oidc_not_configured": "此服務商尚未設定。",
+      "oidc_provider_unreachable": "暫時無法連線到服務商。",
+      "oidc_provider_invalid": "無法理解服務商的回應。",
+      "oidc_issuer_mismatch": "服務商自稱的名稱與所填寫的不一致。",
+      "oidc_state_mismatch": "登入已超時，或來自其他地方。請重試。",
+      "oidc_provider_error": "服務商中止了登入。",
+      "oidc_token_refused": "服務商沒有兌換授權碼。",
+      "oidc_token_invalid": "服務商的回應無效。",
+      "oidc_no_signing_key": "服務商的簽名沒有金鑰。請在服務商那裡為它選擇簽名金鑰。",
+      "oidc_no_account": "這裡沒有你的帳號。請申請邀請，或用密碼登入後在帳號設定中關聯你的帳號。",
+      "oidc_subject_taken": "此身分已關聯到另一個帳號。",
+      "oidc_only_account": "此帳號只能透過該服務商登入。最後一個關聯會保留。",
+      "oidc_link_mismatch": "此連結屬於另一個帳號。",
+      "invite_invalid": "邀請已過期或已被使用。",
+      "account_blocked": "此帳號已被封禁。請聯絡管理員。",
+      "too_many_attempts": "嘗試次數過多。請稍等片刻後重試。"
+    },
+    "formError": {
+      "slug_invalid": "簡稱只能使用 a 到 z、數字和連字元，最多 40 個字元。",
+      "slug_taken": "另一個項目已使用此簡稱。",
+      "label_required": "請輸入按鈕上的名稱。",
+      "issuer_invalid": "Issuer 必須以 http:// 或 https:// 開頭。",
+      "client_id_required": "請輸入 Client ID。",
+      "client_secret_invalid": "Client secret 太長。",
+      "scopes_invalid": "Scopes 必須包含 openid。",
+      "provider_managed": "此服務商來自耦合，只能在耦合處更改。",
+      "provider_unknown": "此服務商已不存在。"
+    },
+    "noInvitations": {
+      "admin": {
+        "addressHint": "人們造訪 {{app}} 所用的網址。服務商在登入後會把人們送回這裡。",
+        "autoCreateHint": "關閉：只有已關聯的帳號才能透過此服務商登入。開啟：在服務商處有帳號的人，在這裡會自動成為成員。"
+      },
+      "error": {
+        "oidc_no_account": "這裡沒有你的帳號。請向管理員申請，或用密碼登入後在帳號設定中關聯你的帳號。"
+      }
+    },
+    "single": {
+      "admin": {
+        "passwordHint": "關閉：你也只能透過服務商登入。要恢復，可使用此開關，或者在沒有服務商能讓你登入時，在伺服器上執行命令。",
+        "addressHint": "你存取 {{app}} 所用的網址。服務商在登入後會把你送回這裡。"
+      },
+      "error": {
+        "oidc_no_account": "此身分未關聯到這裡。只有關聯到 {{app}} 帳號的身分才能登入。"
+      }
+    }
+  }
+}

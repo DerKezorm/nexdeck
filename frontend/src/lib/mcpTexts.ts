@@ -25,6 +25,7 @@ const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   pt: () => import('../i18n/mcp.pt.json'),
   ru: () => import('../i18n/mcp.ru.json'),
   zh: () => import('../i18n/mcp.zh.json'),
+  'zh-TW': () => import('../i18n/mcp.zh-TW.json'),
   ja: () => import('../i18n/mcp.ja.json'),
   uk: () => import('../i18n/mcp.uk.json'),
 }

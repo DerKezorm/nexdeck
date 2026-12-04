@@ -142,7 +142,8 @@ def test_the_frontend_offers_the_same_languages_the_server_accepts() -> None:
     source = (ROOT / "frontend" / "src" / "i18n" / "index.ts").read_text(encoding="utf-8")
     block = re.search(r"export const LANGUAGES: Record<string, string> = \{([^}]*)\}", source)
     assert block, "LANGUAGES is no longer written the way this guard reads it"
-    codes = re.findall(r"(\w+): '", block.group(1))
+    # A code with a region (zh-TW) stands in quotes.
+    codes = re.findall(r"'?([\w-]+)'?: '", block.group(1))
     assert len(codes) >= 2, "the guard found no languages"
     assert tuple(codes) == languages.SUPPORTED
     assert set(languages.DEFAULT_PAIR) <= set(codes)

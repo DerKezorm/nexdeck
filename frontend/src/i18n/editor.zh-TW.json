@@ -1,0 +1,1235 @@
+{
+  "editor": {
+    "chatDraft": {
+      "gone": "這份聊天草稿已不存在。草稿隨對話保留，最長 30 天。你將從新卡片開始。",
+      "failed": "無法載入聊天草稿。你將從新卡片開始。"
+    },
+    "examples": {
+      "bar": {
+        "card": "從下方的空白卡片開始，或者選用一個範例。",
+        "integration": "下方是標準範本。你也可以從範例開始。"
+      },
+      "button": "從範例開始",
+      "title": "從範例開始",
+      "lead": {
+        "card": "範例會在這裡作為你自己的新草稿開啟。在你儲存之前，不會安裝或儲存任何內容。",
+        "integration": "範例會在這裡作為你自己的新草稿開啟。在你儲存之前，不會儲存任何內容。"
+      },
+      "offLead": "範例來自 Card shop。開啟後即可看到。",
+      "turnOn": "開啟 Card shop",
+      "use": "以此為起點",
+      "noConnection": "你還沒有這張卡片可以讀取的連線。你仍可以從它開始，稍後再新增連線。",
+      "none": {
+        "card": "Card shop 目前沒有卡片範例。",
+        "integration": "Card shop 目前沒有連線範例。"
+      },
+      "failed": "無法從 Card shop 載入範例。",
+      "pickFailed": "無法開啟此範例：{{why}}"
+    },
+    "ai": {
+      "button": "詢問 AI",
+      "title": "詢問 AI",
+      "describeNew": "描述你想要的卡片",
+      "describeChange": "描述需要修改的地方",
+      "placeholderNew": "顯示有多少集待處理的卡片",
+      "placeholderChange": "把數字放大",
+      "values": "附帶範例值",
+      "hintOut": "你的描述會連同卡片格式、建置塊，以及服務回應中的欄位名稱和型別一起傳送給 {{provider}}（模型 {{model}}）。修改或翻譯卡片時，卡片的文字也會一併傳送，但不含範例值。只有勾選此框時才會附帶範例值，且僅限這一次請求。",
+      "hintHome": "你的描述會連同卡片格式、建置塊，以及服務回應中的欄位名稱和型別，一起傳送給執行在你自己網路中的模型 {{model}}（{{provider}}）。修改或翻譯卡片時，卡片的文字也會一併傳送，但不含範例值。只有勾選此框時才會附帶範例值，且僅限這一次請求。",
+      "create": "建立卡片",
+      "change": "修改卡片",
+      "translate": "翻譯",
+      "working": "等待回答中。你可以取消。",
+      "proposal": "建議",
+      "notValid": "回答不是有效的卡片",
+      "notValidBody": "即使再詢問一次，回答仍未通過 nexdeck 的檢查。沒有採納任何內容。以下是傳回的內容及其問題所在。",
+      "accept": "接受",
+      "takeAnyway": "帶入編輯器",
+      "discard": "放棄",
+      "sentValues": "服務的範例值已隨此請求一併傳送。勾選已用掉；再次勾選才會隨下一次請求傳送。",
+      "sentNoValues": "沒有附帶任何值，只發送了欄位名稱和型別。",
+      "leaveBody": "有一個 AI 的回答還在等待，尚未採納或放棄。離開後會丟失。",
+      "previewFailed": "無法繪製此卡片的預覽。",
+      "summary": {
+        "connection": "連線",
+        "path": "路徑",
+        "form": "形式",
+        "buttons": "按鈕",
+        "withButtons": "含按鈕",
+        "readOnly": "唯讀",
+        "none": "無",
+        "asked": "為了檢查卡片，nexdeck 詢問了連線 {{name}}（{{kind}}），即卡片所指型別的第一個連線。傳送給 AI 的只有其回應的欄位名稱和型別，沒有任何值。",
+        "unasked": "nexdeck 尚未請求 {{paths}}：你沒有指定它，nexdeck 自帶的同類卡片也不讀取它。在你採納卡片並用真實資料開啟預覽時才會請求。",
+        "forms": {
+          "value": "單個值",
+          "stats": "統計",
+          "list": "清單",
+          "posters": "海報",
+          "builder": "自由版面"
+        }
+      },
+      "provider": {
+        "anthropic": "Claude",
+        "openai": "OpenAI"
+      },
+      "error": {
+        "unreachable": "無法連線到 AI 服務：{{message}}",
+        "limit": "AI 服務拒絕了請求：{{message}}",
+        "busy": "你有一個請求仍在執行。",
+        "off": "已沒有設定 AI 服務，因此「詢問 AI」不可用。",
+        "failed": "請求失敗：{{message}}"
+      }
+    },
+    "titleNew": "新卡片",
+    "crumb": "自訂卡片",
+    "back": "返回自訂卡片",
+    "view": {
+      "label": "檢視",
+      "editor": "全部設定",
+      "yaml": "YAML",
+      "guided": "引導"
+    },
+    "fixFirst": "請先修復第 {{line}} 行",
+    "fixFirstNoLine": "請先讓 YAML 有效",
+    "save": "儲存",
+    "saved": "已儲存。所有看板都會顯示新版本。",
+    "lastValid": "最後一個有效版本：{{time}}",
+    "notFound": "沒有卡片 {{slug}}。",
+    "steps": {
+      "label": "步驟",
+      "source": "來源",
+      "look": "外觀",
+      "rules": "規則",
+      "texts": "文字",
+      "buttons": "按鈕"
+    },
+    "stepNumber": "{{number}} {{name}}",
+    "lead": {
+      "source": "卡片從哪裡請求，以及傳回什麼。",
+      "look": "卡片的形式，以及什麼放在哪裡。",
+      "rules": "卡片、某個值或某一列何時變色。",
+      "texts": "卡片的所有文字，按你想提供的每種語言填寫。缺少某種語言時，卡片顯示英文文字。",
+      "buttons": "卡片可以在服務上執行的操作：一個按鈕，一個請求。"
+    },
+    "preview": {
+      "title": "預覽",
+      "lastValid": "最後一個有效版本的預覽",
+      "data": "資料",
+      "live": "即時資料",
+      "demo": "範例資料",
+      "demoMode": "示範模式已開啟，因此預覽顯示卡片的示範資料。",
+      "theme": "配色",
+      "dark": "深色",
+      "light": "淺色",
+      "size": "大小",
+      "phone": "手機",
+      "style": "卡片樣式",
+      "styles": {
+        "glass": "玻璃",
+        "flat": "扁平",
+        "outline": "輪廓",
+        "neon": "霓虹",
+        "liquid": "液態"
+      },
+      "invalid": "卡片暫時無法顯示：",
+      "waiting": "預覽稍後顯示。",
+      "places": "卡片的位置",
+      "free": "空閒",
+      "worked": "已計算",
+      "dropHelp": "把回應中的欄位拖到某個位置，或者使用回應裡的「用作…」。",
+      "buttonsNothing": "預覽中按鈕不起作用。"
+    },
+    "adjusted": {
+      "title": "已在 YAML 中調整",
+      "body": "編輯器沒有這些部分對應的欄位。儲存時它們會保持原樣。",
+      "line": "第 {{line}} 行",
+      "open": "在 YAML 中開啟"
+    },
+    "restore": {
+      "title": "此瀏覽器中有未儲存的更改",
+      "body": "{{time}} 的更改尚未儲存。",
+      "restore": "恢復未儲存的更改",
+      "discard": "放棄"
+    },
+    "replaced": {
+      "text": "{{place}} 原來來自{{what}}，現在讀取 {{path}}。",
+      "what": {
+        "formula": "公式",
+        "template": "帶欄位的文字",
+        "total": "列的合計"
+      },
+      "undo": "撤銷",
+      "dismiss": "忽略"
+    },
+    "leave": {
+      "title": "不儲存就離開？",
+      "body": "你對此卡片的更改尚未儲存。離開後會丟失。",
+      "leave": "離開"
+    },
+    "secretInDemo": "已儲存。示範資料中 {{places}} 處含有看起來像金鑰或密碼的內容。在替換為「[hidden]」或編造的值之前，Card shop 不會接收此卡片。",
+    "conflict": {
+      "title": "期間已被 {{by}} 修改",
+      "body": "{{by}} 在你開啟此卡片期間於 {{time}} 儲存了它。可以用你的版本覆蓋它，也可以重新載入並放棄你的更改。",
+      "overwrite": "覆蓋",
+      "reload": "重新載入",
+      "reloadTitle": "放棄更改並重新載入？",
+      "reloadBody": "你對此卡片的更改會丟失，「撤銷」會從已載入的版本重新開始。",
+      "reloadConfirm": "放棄並重新載入"
+    },
+    "session": {
+      "title": "重新登入後才能儲存",
+      "body": "你的登入已過期。請在新標籤頁中重新登入，然後回來儲存。你的更改保留在此標籤頁中。",
+      "signIn": "在新標籤頁中登入",
+      "retry": "立即儲存"
+    },
+    "local": {
+      "yaml_empty": "卡片是空的。請貼上一整張卡片，或者從範例開始。",
+      "yaml_syntax": "這不是有效的 YAML：{{reason}}",
+      "yaml_tab": "YAML 只能用空格縮排，而這一行用了定位字元（Tab）縮排。",
+      "yaml_anchor": "一張卡片是不含錨點（&）的單個文件。請把該部分完整寫出。",
+      "yaml_alias": "一張卡片是不含引用（*）的單個文件。請把該部分完整寫出。",
+      "yaml_documents": "一張卡片是單個文件，而這裡開始了第二個文件。",
+      "yaml_not_map": "卡片是由鍵和值組成的對映，以 nexdeck-card: 1 開頭。"
+    },
+    "problems": {
+      "showLine": "顯示第 {{line}} 行",
+      "openLine": "在 YAML 中開啟第 {{line}} 行"
+    },
+    "yaml": {
+      "label": "卡片的 YAML",
+      "pasted": "貼上的卡片有效，現已顯示在編輯器中。",
+      "loading": "正在載入 YAML 檢視"
+    },
+    "texts": {
+      "languages": "語言",
+      "english": "英語",
+      "englishRequired": "英語（必填）",
+      "required": "英語為必填項。",
+      "chooseLanguage": "語言",
+      "addLanguage": "新增語言",
+      "removeLanguage": "移除 {{language}}",
+      "fallback": "顯示英文文字",
+      "name": "名稱",
+      "description": "說明",
+      "label": "標籤",
+      "unit": "單位",
+      "labelOf": "值 {{number}} 的標籤",
+      "unitOf": "值 {{number}} 的單位",
+      "rowUnit": "每列中值的單位",
+      "empty": "沒有列時",
+      "buttonLabel": "按鈕 {{number}}",
+      "askLabel": "按鈕 {{number}} 的輸入 {{name}}",
+      "blockText": "塊 {{number}}：文字",
+      "blockLabel": "塊 {{number}}：標籤",
+      "blockUnit": "塊 {{number}}：單位",
+      "blockEmpty": "塊 {{number}}：沒有列時"
+    },
+    "slot": {
+      "value": "值",
+      "stat": "數字 {{number}}",
+      "newStat": "數字 {{number}}（新）",
+      "title": "標題",
+      "subtitle": "第二行",
+      "link": "連結",
+      "image": "圖片"
+    },
+    "tree": {
+      "label": "探測的回應",
+      "answer": "回應",
+      "type": {
+        "object": "物件",
+        "array": "清單",
+        "string": "文字",
+        "number": "數字",
+        "bool": "是/否",
+        "null": "空"
+      },
+      "fields_one": "{{count}} 個欄位",
+      "fields_other": "{{count}} 個欄位",
+      "items_one": "{{count}} 項",
+      "items_other": "{{count}} 項",
+      "moreItems_one": "… 另有 {{number}} 項",
+      "moreItems_other": "… 另有 {{number}} 項",
+      "moreFields_one": "… 另有 {{number}} 個欄位",
+      "moreFields_other": "… 另有 {{number}} 個欄位",
+      "useAs": "用作…",
+      "useAsField": "將 {{field}} 用作",
+      "useAsPlace": "用作{{place}}",
+      "useAsRow": "每列的{{place}}",
+      "showAsList": "將此清單顯示為清單",
+      "showAsPictures": "將此清單顯示為圖片",
+      "shownAsList": "顯示為清單",
+      "shownAsPictures": "顯示為圖片",
+      "pickAList": "這張卡片顯示清單中的列。請選擇清單內的欄位，或者在「外觀」中選擇其他形式。",
+      "nothingHere": "此形式沒有放置該欄位的位置。",
+      "useInButton": "用於按鈕 {{number}}：{{placeholder}}"
+    },
+    "form": {
+      "loseTitle": "更改形式？",
+      "loseBody": "新的形式沒有這些部分的位置，它們會被移除：{{parts}}。「撤銷」可以恢復。",
+      "loseConfirm": "更改形式"
+    },
+    "source": {
+      "worksWith": "適用於",
+      "addKind": "其他型別",
+      "add": "新增",
+      "removeKind": "移除 {{kind}}",
+      "probeWith": "探測使用",
+      "probeWithHelp": "用於探測和預覽的連線。它不會儲存在卡片中；卡片稍後會放到同類型的連線上。",
+      "noConnection": "沒有此型別的連線",
+      "noConnectionBody": "還沒有 {{kinds}} 型別的連線。新增一個，即可探測並檢視即時資料；在此之前，可以用示範資料建置卡片。",
+      "addIntegration": "新增整合",
+      "request": "請求 {{number}}",
+      "id": "請求名稱",
+      "every": "請求間隔",
+      "everyDefault": "按卡片設定（30 秒）",
+      "every_s_one": "{{count}} 秒",
+      "every_s_other": "{{count}} 秒",
+      "every_m_one": "{{count}} 分鐘",
+      "every_m_other": "{{count}} 分鐘",
+      "every_h_one": "{{count}} 小時",
+      "every_h_other": "{{count}} 小時",
+      "path": "路徑",
+      "pathHelp_one": "始終位於連線的位址之下。最多 {{count}} 個請求。",
+      "pathHelp_other": "始終位於連線的位址之下。最多 {{count}} 個請求。",
+      "probe": "探測",
+      "removeRequest": "移除此請求",
+      "addRequest": "再新增一個請求",
+      "answer": "回應",
+      "nodes_one": "顯示了 {{number}} 個欄位",
+      "nodes_other": "顯示了 {{number}} 個欄位",
+      "cut": "回應較長，已縮短顯示：最多 500 個欄位，每個清單只顯示前幾項。",
+      "onlyYou": "只有你能看到此回應。事件記錄只記錄探測本身，不記錄傳回的內容。",
+      "useAsDemo": "將此回應用作示範資料"
+    },
+    "demo": {
+      "title": "來自此回應的示範資料",
+      "body": "卡片的每個請求都已詢問一次。文字和數字按展示模式的方式替換，位址指向 example.com。在成為卡片的示範資料之前，可以修改任何值。",
+      "loading": "正在請求卡片的各個請求",
+      "cut": "過長的清單和文字已縮短。",
+      "values": "示範資料的值",
+      "take": "用作示範資料"
+    },
+    "look": {
+      "form": "形式",
+      "forms": {
+        "value": "一個數字",
+        "stats": "多個數字",
+        "list": "清單",
+        "posters": "圖片",
+        "builder": "建置器"
+      },
+      "from": "來自",
+      "source": {
+        "path": "欄位",
+        "formula": "公式",
+        "template": "帶欄位的文字",
+        "total": "列的合計"
+      },
+      "sourceField": {
+        "path": "欄位",
+        "formula": "公式",
+        "template": "文字"
+      },
+      "example": {
+        "formula": "{disk.used} / {disk.total} * 100",
+        "template": "S{seasonNumber}E{episodeNumber}"
+      },
+      "pickField": "選擇欄位或輸入路徑",
+      "pickList": "選擇清單或輸入路徑",
+      "format": "格式",
+      "formatAuto": "保持原樣",
+      "shape": {
+        "text": "文字",
+        "number": "數字",
+        "bytes": "位元組",
+        "rate": "位元組每秒",
+        "duration": "時長",
+        "ago": "多久以前",
+        "percent": "百分比",
+        "date": "日期",
+        "datetime": "日期和時間",
+        "time": "時間"
+      },
+      "digits": "位數",
+      "unit": "單位",
+      "label": "標籤",
+      "fn": "計算",
+      "fns": {
+        "count": "列數",
+        "sum": "總和",
+        "min": "最小值",
+        "max": "最大值",
+        "avg": "平均值"
+      },
+      "ofField": "所用欄位",
+      "eachRow": "每一列",
+      "whichRows": "哪些列",
+      "rowsFrom": "列來自",
+      "onlyWhere": "僅當",
+      "filter": "篩選 {{number}}",
+      "filterField": "列的欄位",
+      "filterOp": "比較",
+      "filterValue": "值",
+      "removeFilter": "移除篩選 {{number}}",
+      "addFilter": "篩選",
+      "sortBy": "排序依據",
+      "sortField": "排序欄位",
+      "unsorted": "保持原順序",
+      "sortOrder": "順序",
+      "ascending": "從小到大",
+      "descending": "從大到小",
+      "show": "顯示",
+      "limit": "顯示多少列",
+      "addStat": "再新增一個數字",
+      "removeStat": "移除數字 {{number}}",
+      "statsAtLeast": "數字卡片至少顯示 {{count}} 個。",
+      "missing": "探測的回應中沒有 {{field}}；{{place}}不顯示值。",
+      "missingInRow": "第 {{row}} 列沒有 {{field}}；它的{{place}}不顯示值。"
+    },
+    "ops": {
+      "eq": "等於",
+      "ne": "不等於",
+      "gt": ">",
+      "gte": "≥",
+      "lt": "<",
+      "lte": "≤",
+      "contains": "包含",
+      "starts_with": "開頭是",
+      "ends_with": "結尾是"
+    },
+    "rules": {
+      "card": "整張卡片",
+      "ofValue": "{{place}}",
+      "row": "每一列",
+      "none": "沒有規則：卡片保持綠色。",
+      "rule": "規則 {{number}}",
+      "if": "如果",
+      "subject": "比較的物件",
+      "thisValue": "此值",
+      "rowValue": "列的值",
+      "field": "欄位",
+      "formula": "公式",
+      "op": "比較",
+      "than": "比較物件",
+      "then": "則",
+      "colour": "顏色",
+      "status": {
+        "ok": "綠色",
+        "warn": "黃色",
+        "bad": "紅色"
+      },
+      "remove": "移除規則 {{number}}",
+      "add": "規則"
+    },
+    "guided": {
+      "steps": {
+        "service": "服務",
+        "data": "資料",
+        "display": "顯示",
+        "finish": "完成"
+      },
+      "stepDone": "{{number}} {{name}}，已完成",
+      "next": "下一步",
+      "back": "返回",
+      "service": {
+        "title": "這張卡片用於哪個服務？",
+        "lead": "這張卡片適用於此類服務的每一個整合。你的整合只用於試用。",
+        "missing": "沒有找到你的服務？",
+        "add": "新增整合",
+        "paste": "貼上整張卡片（YAML）",
+        "search": "搜尋服務",
+        "mine": "已為你連線",
+        "all": "所有服務",
+        "connections_one": "{{count}} 個整合",
+        "connections_other": "{{count}} 個整合",
+        "tryWith": "試用所用整合",
+        "noneOfKind": "你沒有此類服務的整合。仍然可以用範例資料建置卡片。要真正試用，請新增整合。",
+        "noMatch": "沒有符合的服務。"
+      },
+      "data": {
+        "title": "卡片應該顯示什麼？",
+        "lead": "nexdeck 瞭解 {{service}} 最重要的資料。選一項，回應會立即顯示在下方。",
+        "leadOwn": "輸入卡片應向 {{service}} 請求什麼；回應會立即顯示在下方。",
+        "pick": "選擇",
+        "picked": "已選擇",
+        "own": "自訂位址（供專家使用）",
+        "path": "要請求的路徑",
+        "pathHint": "位於整合位址之下，僅讀取。瞭解該服務 API 的人可以在這裡請求任何內容。",
+        "ask": "請求",
+        "asking": "正在請求 {{service}}…",
+        "noConnection": "沒有可請求的 {{service}} 整合。卡片仍可建置，有整合後即會顯示資料。",
+        "readsTitle": "nexdeck 可以向 {{service}} 請求的內容",
+        "readsLike": "類似卡片「{{name}}」",
+        "readsLikeMore": "類似卡片「{{name}}」等另外 {{count}} 張",
+        "readsDocs": "來自 {{service}} 的文件",
+        "readsNone": "{{service}} 沒有可建議的內容：它的內建卡片不是這樣讀取的。自訂位址始終可用。",
+        "askLocked": "請求需要此類服務的整合。新增一個，即可真正試用卡片。"
+      },
+      "table": {
+        "answer": "回應",
+        "entries_one": "{{number}} 個項目",
+        "entries_other": "{{number}} 個項目",
+        "matching_one": "{{number}} 個符合",
+        "matching_other": "{{number}} 個符合",
+        "more_one": "… 另有 {{number}} 個項目",
+        "more_other": "… 另有 {{number}} 個項目",
+        "field": "欄位",
+        "value": "值",
+        "empty": "回應中沒有可顯示的內容。",
+        "noEntries": "目前沒有項目。",
+        "every": "顯示所有欄位（{{number}}）",
+        "fewer": "只顯示重要欄位"
+      },
+      "display": {
+        "title": "卡片應該是什麼樣子？",
+        "lead": "nexdeck 已經給出了建議。請調整，直到預覽合適為止。",
+        "forms": "卡片的形式",
+        "form": {
+          "value": {
+            "title": "一個數字",
+            "text": "計數或單個值"
+          },
+          "stats": {
+            "title": "多個數字",
+            "text": "最多並排六個"
+          },
+          "list": {
+            "title": "清單",
+            "text": "每個項目一行"
+          },
+          "posters": {
+            "title": "圖片",
+            "text": "有圖片時"
+          }
+        },
+        "formNeedsRows": "回應中沒有可用於此的項目。",
+        "formNeedsPictures": "回應中沒有圖片。",
+        "counted": "統計什麼？",
+        "how": "數字是什麼",
+        "howCount": "統計項目數",
+        "howField": "某個欄位的值",
+        "count": "統計項目數",
+        "all": "（全部）",
+        "where": "其中",
+        "and": "並且",
+        "column": "欄",
+        "compare": "比較",
+        "value": "值",
+        "addCondition": "+ 條件",
+        "removeCondition": "移除條件",
+        "result": "結果：",
+        "resultOf": "共 {{number}} 個項目。已在表格中標出。",
+        "field": "欄位",
+        "ofFirst": "第一個項目的 {{field}}",
+        "label": "數字下方的標籤",
+        "number": "數字 {{number}}",
+        "addNumber": "+ 數字",
+        "removeNumber": "移除數字 {{number}}",
+        "lines": "每一行裡有什麼？",
+        "main": "主文字",
+        "below": "下方小字",
+        "right": "右側",
+        "nothing": "（無）",
+        "example": "例如 {{value}}",
+        "rowRed": "滿足以下條件時該行變紅",
+        "rowRedHint": "沒有值時，任何行都不會變色。",
+        "pictures": "圖片和標題",
+        "picture": "圖片",
+        "pictureTitle": "標題",
+        "pictureBelow": "下方",
+        "pictureOfEntry": "項目的圖片",
+        "expression": "這張卡片使用了表示式；請在「全部設定」中編輯。",
+        "openAll": "開啟「全部設定」",
+        "waiting": "回應正在路上。",
+        "noAnswer": "沒有可請求的整合，因此沒有表格可顯示。卡片根據建議生成，有整合後即會顯示資料。",
+        "moreFields": "更多欄位",
+        "freeLayout": "自由版面：在「全部設定」中"
+      },
+      "finish": {
+        "title": "完成",
+        "lead": "名稱、顏色，以及卡片多久重新檢視一次。",
+        "name": "卡片名稱",
+        "nameRequired": "請給卡片起個名字。",
+        "inEnglish": "英文顯示為：",
+        "nameIn": "{{language}} 名稱",
+        "addLanguage": "+ 語言",
+        "every": "重新檢視間隔",
+        "everyChoice": {
+          "30s": "30 秒",
+          "60s": "分鐘",
+          "5m": "5 分鐘",
+          "15m": "15 分鐘",
+          "1h": "小時"
+        },
+        "colour": "顏色",
+        "warnBefore": "數字達到以下值時變黃",
+        "warnAfter": "或更高",
+        "badBefore": "數字達到以下值時變紅",
+        "badAfter": "或更高",
+        "warnLabel": "黃色閾值",
+        "badLabel": "紅色閾值",
+        "never": "留空 = 永不",
+        "example": "根據回應生成範例資料",
+        "exampleHint": "範例資料用於填充預覽、示範模式和 Card shop 中的圖片。其中不會保留你自己的任何資料。",
+        "saveAgain": "再次儲存",
+        "savedTitle": "已儲存。",
+        "savedBody": "卡片現在位於「系統」›「自訂卡片」。要立即放到看板上嗎？",
+        "board": "看板",
+        "page": "頁面",
+        "place": "放到看板上",
+        "later": "以後再說",
+        "placed": "卡片現在位於 {{board}}。",
+        "openBoard": "開啟看板",
+        "noBoard": "沒有你可以修改的看板。以後可透過「新增小元件」把卡片放上去。",
+        "buttons_one": "{{count}} 個按鈕 ·",
+        "buttons_other": "{{count}} 個按鈕 ·",
+        "buttonsOpen": "在「全部設定」中編輯"
+      },
+      "why": {
+        "text": "引導方式無法顯示這張卡片的全部內容，因為{{why}}。所有內容都可以在「全部設定」和 YAML 中檢視。",
+        "kinds": "它適用於多種服務",
+        "requests": "它向服務請求了多項內容",
+        "expression": "它使用了表示式",
+        "rules": "它有自己的顏色規則",
+        "parts": "它含有引導方式不認識的部分"
+      },
+      "preview": {
+        "empty": "選好卡片要顯示的內容後，它會出現在這裡。",
+        "hint": "這就是卡片在看板上的樣子。每次更改都會立即顯示在這裡。"
+      },
+      "want": {
+        "homeassistant": {
+          "states": {
+            "title": "裝置和感測器",
+            "text": "Home Assistant 知道的一切：燈、開關、窗戶、溫度。",
+            "label": "亮著的燈"
+          },
+          "config": {
+            "title": "關於 Home Assistant",
+            "text": "版本、位置和時區。"
+          },
+          "calendars": {
+            "title": "日曆",
+            "text": "Home Assistant 中的日曆，按名稱顯示。"
+          }
+        },
+        "proxmox": {
+          "guests": {
+            "title": "虛擬機器和容器",
+            "text": "每個虛擬機器的名稱、狀態和記憶體。"
+          },
+          "nodes": {
+            "title": "節點",
+            "text": "Proxmox 機器的負載情況。"
+          },
+          "storage": {
+            "title": "儲存",
+            "text": "ZFS、LVM 等的使用情況。"
+          }
+        },
+        "plex": {
+          "recent": {
+            "title": "最近新增",
+            "text": "新電影和新影集及其海報。"
+          },
+          "playing": {
+            "title": "正在播放",
+            "text": "誰正在看什麼。"
+          },
+          "libraries": {
+            "title": "媒體庫",
+            "text": "電影、影集和音樂，按名稱顯示。"
+          }
+        },
+        "jellyfin": {
+          "latest": {
+            "title": "最近新增",
+            "text": "最新的電影和影集及其海報。"
+          },
+          "sessions": {
+            "title": "正在播放",
+            "text": "誰已連線，正在播放什麼。"
+          },
+          "libraries": {
+            "title": "媒體庫",
+            "text": "媒體庫的名稱和型別。"
+          }
+        },
+        "immich": {
+          "storage": {
+            "title": "儲存",
+            "text": "存放照片的磁碟有多滿。"
+          },
+          "statistics": {
+            "title": "照片和影片",
+            "text": "數量，也可按人物統計。"
+          },
+          "about": {
+            "title": "版本",
+            "text": "執行的 Immich 版本。"
+          }
+        },
+        "portainer": {
+          "environments": {
+            "title": "環境",
+            "text": "Docker 環境，以及它們是否有回應。"
+          },
+          "stacks": {
+            "title": "堆疊",
+            "text": "每個堆疊及其狀態。"
+          }
+        },
+        "sonarr": {
+          "queue": {
+            "title": "下載",
+            "text": "目前正在下載的內容。"
+          },
+          "calendar": {
+            "title": "即將播出",
+            "text": "今天和明天播出的影集。"
+          },
+          "health": {
+            "title": "警告",
+            "text": "Sonarr 認為需要檢視的內容。"
+          },
+          "series": {
+            "title": "影集",
+            "text": "每部影集及其年份。"
+          }
+        },
+        "radarr": {
+          "queue": {
+            "title": "下載",
+            "text": "目前正在下載的內容。"
+          },
+          "calendar": {
+            "title": "即將上映",
+            "text": "今天和明天上映的電影。"
+          },
+          "health": {
+            "title": "警告",
+            "text": "Radarr 認為需要檢視的內容。"
+          },
+          "movies": {
+            "title": "電影",
+            "text": "每部電影及其年份。"
+          }
+        },
+        "lidarr": {
+          "queue": {
+            "title": "下載",
+            "text": "目前正在下載的內容。"
+          },
+          "health": {
+            "title": "警告",
+            "text": "Lidarr 認為需要檢視的內容。"
+          },
+          "artists": {
+            "title": "藝術家",
+            "text": "媒體庫中的每位藝術家。"
+          }
+        },
+        "prowlarr": {
+          "indexers": {
+            "title": "索引器",
+            "text": "每個索引器及其是否開啟。"
+          },
+          "health": {
+            "title": "警告",
+            "text": "Prowlarr 認為需要檢視的內容。"
+          }
+        },
+        "adguard": {
+          "stats": {
+            "title": "統計",
+            "text": "最近一天的查詢和被攔截的查詢。"
+          },
+          "status": {
+            "title": "保護",
+            "text": "過濾是否開啟，以及版本。"
+          }
+        },
+        "traefik": {
+          "routers": {
+            "title": "路由器",
+            "text": "每條路由及其規則和狀態。"
+          },
+          "services": {
+            "title": "服務",
+            "text": "每個服務及其狀態。"
+          },
+          "overview": {
+            "title": "概覽",
+            "text": "路由器、服務和中介軟體的數量，以及有多少出錯。"
+          }
+        },
+        "audiobookshelf": {
+          "libraries": {
+            "title": "媒體庫",
+            "text": "你的有聲書和播客媒體庫。"
+          },
+          "online": {
+            "title": "正在收聽",
+            "text": "誰正在收聽。"
+          }
+        }
+      },
+      "ops": {
+        "eq": "等於",
+        "ne": "不等於",
+        "starts_with": "開頭是",
+        "ends_with": "結尾是",
+        "contains": "包含",
+        "gt": "大於",
+        "lt": "小於"
+      },
+      "replace": {
+        "title": "替換這張卡片的部分內容？",
+        "lead": "引導方式無法顯示這張卡片的某些部分。此選擇會替換它們，它們將從卡片中消失：",
+        "yes": "替換",
+        "kinds": "多種服務",
+        "requests": "對服務的更多請求",
+        "formula": "公式",
+        "template": "帶欄位的文字",
+        "expression": "表示式",
+        "colours": "數字的顏色規則",
+        "cardRules": "整張卡片的顏色規則",
+        "rowRules": "各行的顏色規則",
+        "link": "各行的連結",
+        "rows": "各行的篩選、排序或數量限制方式",
+        "parts": "卡片的其他部分"
+      },
+      "column": {
+        "name": "名稱",
+        "friendly_name": "名稱",
+        "title": "標題",
+        "id": "ID",
+        "entity_id": "ID",
+        "state": "狀態",
+        "status": "狀態",
+        "type": "型別",
+        "year": "年份",
+        "size": "大小",
+        "sizeleft": "剩餘大小",
+        "timeleft": "剩餘時間",
+        "mem": "記憶體",
+        "maxmem": "記憶體上限",
+        "cpu": "CPU",
+        "node": "節點",
+        "last_changed": "已更改",
+        "thumb": "圖片",
+        "message": "訊息",
+        "source": "來源",
+        "user": "使用者",
+        "username": "使用者",
+        "description": "說明",
+        "version": "版本",
+        "url": "位址",
+        "path": "路徑",
+        "attributes_friendly_name": "名稱",
+        "location_name": "位置名稱",
+        "time_zone": "時區",
+        "uptime": "執行時間",
+        "storage": "儲存",
+        "disk": "已用磁碟",
+        "maxdisk": "磁碟大小",
+        "librarysectiontitle": "媒體庫",
+        "addedat": "新增時間",
+        "user_title": "使用者",
+        "player_title": "播放器",
+        "player_state": "播放",
+        "language": "語言",
+        "scannedat": "最近掃描",
+        "productionyear": "年份",
+        "devicename": "裝置",
+        "client": "用戶端",
+        "nowplayingitem_name": "正在播放",
+        "lastactivitydate": "最近活動",
+        "collectiontype": "內容",
+        "refreshstatus": "重新整理",
+        "disksize": "總大小",
+        "diskuse": "已用",
+        "diskavailable": "可用",
+        "diskusagepercentage": "已用（%）",
+        "photos": "照片",
+        "videos": "影片",
+        "usage": "已用空間",
+        "licensed": "已授權",
+        "build": "建置",
+        "nodejs": "Node.js",
+        "endpointid": "環境",
+        "updatedate": "已更新",
+        "downloadclient": "下載用戶端",
+        "network": "網路",
+        "statistics_sizeondisk": "磁碟佔用",
+        "sizeondisk": "磁碟佔用",
+        "seasonnumber": "季",
+        "episodenumber": "集",
+        "airdate": "播出日期",
+        "hasfile": "已下載",
+        "incinemas": "影院上映",
+        "digitalrelease": "數字發行",
+        "monitored": "已監控",
+        "artistname": "藝術家",
+        "statistics_albumcount": "專輯",
+        "implementationname": "型別",
+        "protocol": "協定",
+        "privacy": "存取",
+        "enable": "已啟用",
+        "num_dns_queries": "DNS 查詢",
+        "num_blocked_filtering": "已攔截",
+        "avg_processing_time": "平均耗時",
+        "running": "執行中",
+        "protection_enabled": "保護",
+        "dns_port": "DNS 埠",
+        "rule": "規則",
+        "service": "服務",
+        "provider": "服務商",
+        "http_routers_total": "路由器",
+        "http_routers_errors": "路由器錯誤",
+        "http_services_total": "服務",
+        "http_services_errors": "服務錯誤",
+        "http_middlewares_total": "中介軟體",
+        "mediatype": "媒體型別",
+        "lastupdate": "已更新",
+        "displaytitle": "標題",
+        "displayauthor": "作者",
+        "timelistening": "已收聽",
+        "duration": "長度"
+      },
+      "part": {
+        "name": "名稱",
+        "slug": "簡稱",
+        "number": "數字",
+        "numberN": "數字 {{number}}",
+        "colours": "顏色",
+        "lines": "各行",
+        "main": "主文字",
+        "below": "下方小字",
+        "right": "右側",
+        "picture": "圖片",
+        "lineRed": "該行變紅",
+        "ask": "卡片請求的內容"
+      }
+    },
+    "buttons": {
+      "none": "這張卡片還沒有按鈕。",
+      "add": "新增按鈕",
+      "most": "一張卡片最多有 {{count}} 個按鈕。",
+      "button": "按鈕 {{number}}：{{name}}",
+      "label": "標籤",
+      "symbol": "符號",
+      "symbolNone": "無",
+      "where": "位置",
+      "whereCard": "在卡片上",
+      "whereRow": "在每一列上",
+      "rowNeedsList": "每列一個按鈕需要顯示清單或圖片的卡片。",
+      "id": "簡稱",
+      "method": "方法",
+      "path": "請求的位址",
+      "send": "傳送格式",
+      "sendJson": "JSON",
+      "sendForm": "表單",
+      "pathHelp": "連線位址之下的路徑。花括號取資料中的欄位，例如 {hash}，或取輸入，例如 {ask.minutes}。資料中的欄位可透過「來源」步驟的樹狀圖用「用於按鈕」插入。",
+      "body": "傳送的內容",
+      "bodyKey": "名稱",
+      "bodyValue": "{{key}} 的值",
+      "bodyAdd": "新增一行",
+      "bodyRemove": "移除 {{key}}",
+      "bodyNested": "內容裡有巢狀的名稱。表單無法顯示，會保持原樣。",
+      "bodyNestedOpen": "在 YAML 中編輯",
+      "insertAsk": "插入輸入：",
+      "insertWhere": "請先點選位址或某個值。",
+      "confirm": "先詢問",
+      "danger": "危險",
+      "dangerHelp": "危險按鈕為紅色，並會詢問兩次。",
+      "asks": "輸入",
+      "asksNone": "此按鈕執行前不詢問任何內容。",
+      "askAdd": "新增輸入",
+      "ask": "輸入 {{number}}",
+      "askName": "名稱",
+      "askType": "型別",
+      "askTypes": {
+        "number": "數字",
+        "text": "文字",
+        "choice": "選項"
+      },
+      "askMin": "最小值",
+      "askMax": "最大值",
+      "askStep": "步長",
+      "askLength": "最大文字長度",
+      "askOptions": "選項",
+      "askOptionValue": "選項 {{number}} 的值",
+      "askOptionLabel": "選項 {{number}} 的文字",
+      "askOptionRemove": "移除選項 {{number}}",
+      "askOptionAdd": "新增選項",
+      "askRemove": "移除輸入 {{number}}",
+      "answer": "從回應中顯示",
+      "answerNone": "留空：顯示「完成」",
+      "answerHelp": "服務 JSON 回應中的欄位，例如 data.message。它的值會代替「完成」顯示，最多 200 個字元。沒有它，卡片永遠不會顯示服務的文字。",
+      "up": "按鈕上移",
+      "down": "按鈕下移",
+      "remove": "移除按鈕 {{number}}",
+      "askMost": "一個按鈕最多有 {{count}} 個輸入。"
+    },
+    "builder": {
+      "palette": "塊",
+      "groups": {
+        "layout": "版面設定",
+        "content": "內容",
+        "data": "資料",
+        "action": "操作"
+      },
+      "types": {
+        "row": "列",
+        "column": "欄",
+        "divider": "分隔線",
+        "text": "文字",
+        "value": "值",
+        "badge": "徽章",
+        "symbol": "符號",
+        "image": "影像",
+        "progress": "進度",
+        "sparkline": "迷你圖",
+        "list": "清單",
+        "button": "按鈕"
+      },
+      "tree": "卡片版面設定",
+      "count": "{{have}} / {{max}} 個塊",
+      "full": "一張卡片最多有 {{max}} 個塊。",
+      "overflow": "在此尺寸下，內容比卡片更大。清單會捲動，其他內容會被截斷。請放大卡片或移除一些塊。",
+      "empty": "還沒有塊。點選清單中的塊即可新增，或把它拖到這裡。",
+      "toolbar": "移動或移除所選塊",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "remove": "移除",
+      "help": "點選會在所選塊下方新增塊，如果所選塊是列、欄或清單，則新增到其內部。在電腦上也可以拖動塊。聚焦某個塊後，方向鍵可上下移動它，Delete 鍵可移除它。",
+      "main": "關鍵數字的主值",
+      "mainNone": "無",
+      "mainHelp": "有主值的卡片可以放入「關鍵數字」，沒有則不行。",
+      "mainNeedsId": "給值塊起一個簡稱（id），才能將它作為主值。",
+      "chooseOne": "在版面設定中選擇一個塊來設定它。",
+      "removeTitle": "移除塊",
+      "removes_one": "將移除 {{count}} 個塊",
+      "removes_other": "將移除 {{count}} 個塊",
+      "settings": "設定：{{name}}",
+      "noSettings": "分隔線沒有設定。",
+      "needButton": "請先在「按鈕」步驟中新增按鈕。",
+      "valueNeedsId": "給這個值起一個簡稱（id），才能將它作為主值。",
+      "imageHelp": "只繪製 http 或 https 位址，或連線上的路徑。其他內容顯示為佔位符。",
+      "maxFromData": "最大值從資料中讀取。請在 YAML 檢視中更改。",
+      "sparklineHelp": "根據卡片記錄的資料繪製這個數字的歷史。需要一個簡稱（id）。",
+      "listHelp": "清單內的塊會對每一列重複，最多 {{max}} 列。列的來源在下方選擇。",
+      "buttonInList": "這裡只提供位於每一列上的按鈕。",
+      "buttonOnCard": "這裡只提供位於卡片上的按鈕。",
+      "containerHelp": "要往裡放塊，請選中它，然後點選一個塊。",
+      "fields": {
+        "shows": "顯示",
+        "fixed": "固定文字",
+        "fromData": "資料中的值",
+        "text": "文字",
+        "value": "值",
+        "id": "簡稱（id）",
+        "gap": "間距",
+        "align": "對齊",
+        "wrap": "變窄時換行",
+        "size": "大小",
+        "weight": "粗細",
+        "color": "顏色",
+        "icon": "符號",
+        "address": "圖片位址",
+        "height": "高度",
+        "max": "最大值",
+        "button": "按鈕",
+        "pickButton": "選擇按鈕"
+      },
+      "options": {
+        "size": {
+          "xs": "特小",
+          "s": "小",
+          "m": "中",
+          "l": "大",
+          "xl": "特大"
+        },
+        "gap": {
+          "none": "無",
+          "s": "小",
+          "m": "中",
+          "l": "大"
+        },
+        "align": {
+          "start": "靠起始端",
+          "center": "居中",
+          "end": "靠末端",
+          "between": "兩端分散"
+        },
+        "weight": {
+          "normal": "常規",
+          "bold": "粗體"
+        },
+        "height": {
+          "s": "小",
+          "m": "中",
+          "l": "大"
+        },
+        "color": {
+          "text": "文字",
+          "accent": "強調色",
+          "green": "綠色",
+          "yellow": "黃色",
+          "red": "紅色",
+          "muted": "灰色",
+          "blue": "藍色",
+          "violet": "紫色",
+          "pink": "粉色",
+          "orange": "橙色"
+        }
+      }
+    }
+  },
+  "integrationEditor": {
+    "crumb": "自訂卡片 · 整合",
+    "titleNew": "新增整合",
+    "notFound": "沒有名為 {{short}} 的整合。",
+    "view": {
+      "form": "表單",
+      "yaml": "YAML"
+    },
+    "yaml": {
+      "label": "整合的 YAML"
+    },
+    "fixFirst": "請先修復 YAML，然後表單才會重新開啟。",
+    "lastValid": "表單顯示的是最後一個有效版本。",
+    "saved": "已儲存。它的所有連線會立即跟進。",
+    "leaveBody": "你對此整合的更改尚未儲存。離開後會丟失。",
+    "reloadBody": "你對此整合的更改會丟失，並載入目前已儲存的版本。",
+    "conflict": {
+      "title": "期間已被 {{by}} 修改",
+      "body": "{{by}} 在你開啟此整合期間於 {{time}} 儲存了它。可以用你的版本覆蓋它，也可以重新載入並放棄你的更改。"
+    },
+    "basics": {
+      "title": "基本資訊",
+      "lead": "整合叫什麼名字，以及新增連線時它是什麼樣子。",
+      "name": "名稱",
+      "short": "簡稱",
+      "shortHelp": "小寫字母、數字、- 和 _。它會成為 custom:name，之後不能更改。",
+      "shortFixed": "儲存後簡稱保持不變。",
+      "logo": "Logo",
+      "category": "分類",
+      "description": "說明"
+    },
+    "fields": {
+      "title": "欄位",
+      "lead": "新增連線的人除位址外要填寫的內容：token、使用者、數字、開關。",
+      "addressName": "位址",
+      "fixed": "始終存在",
+      "name": "定義中的名稱",
+      "label": "標籤",
+      "help": "幫助文字",
+      "required": "必填",
+      "up": "上移",
+      "down": "下移",
+      "remove": "移除欄位",
+      "add": "新增欄位",
+      "most": "最多 {{count}} 個欄位。"
+    },
+    "fieldType": {
+      "text": "文字",
+      "secret": "機密",
+      "number": "數字",
+      "switch": "開關"
+    },
+    "auth": {
+      "title": "登入",
+      "lead": "nexdeck 如何向服務證明自己的身分。金鑰絕不會寫在這裡：用花括號寫出欄位名，例如 {token}，它的值取自連線。",
+      "type": "登入方式",
+      "header": "Header 名稱",
+      "headerValue": "Header 值",
+      "valueHelp": "例如 Bearer {token}。",
+      "user": "使用者",
+      "password": "密碼",
+      "param": "參數名稱",
+      "queryValue": "參數值",
+      "queryHelp": "寫出存放金鑰的欄位名，例如 {key}。",
+      "login": "登入位址",
+      "loginHelp": "連線位址之下的路徑，例如 /api/login。nexdeck 絕不會在其他地方登入。",
+      "send": "傳送格式",
+      "body": "傳送的欄位",
+      "bodyKey": "傳送的名稱",
+      "bodyValue": "{{key}} 的值",
+      "bodyAdd": "新增要傳送的欄位",
+      "bodyRemove": "移除此欄位",
+      "bodyNested": "此登入傳送的內容裡有巢狀的名稱。表單無法顯示，會保持原樣；請在 YAML 中編輯。",
+      "bodyNestedOpen": "在 YAML 中編輯",
+      "ticketFrom": "票據位於",
+      "ticketHelp": "登入的回應：其 JSON 中的欄位，或它設定的 cookie。",
+      "ticketAt": "回應中的欄位",
+      "ticketAtHelp": "在 JSON 中的位置，例如 accessToken 或 data.token。",
+      "cookieName": "Cookie 名稱",
+      "passAs": "票據的傳送方式",
+      "passHelp": "服務希望每次請求時如何把它帶回來。",
+      "passValue": "傳送的值",
+      "passValueHelp": "{ticket} 代表票據，例如 Bearer {ticket}。"
+    },
+    "authType": {
+      "none": "無",
+      "header": "Header 中的金鑰",
+      "basic": "使用者和密碼",
+      "query": "位址中的金鑰",
+      "session": "帶工作階段的登入"
+    },
+    "authExplained": {
+      "none": "該服務不需要登入。請求原樣發出。",
+      "header": "每個請求都帶有一個含金鑰的 header，例如 X-Api-Key: {key} 或 Authorization: Bearer {key}。",
+      "basic": "每個請求都以一般 Basic 登入的方式帶上使用者和密碼。",
+      "query": "每個請求都在位址末尾以參數的形式帶上金鑰。它不會出現在 nexdeck 的任何日誌裡。",
+      "session": "nexdeck 在登入位址登入一次，儲存得到的票據並隨請求傳送。遇到 401 時會重新登入一次再請求。在 YAML 檢視中，lifetime（秒數，或登入回應中 expires_in 的位置）會讓它在票據到期前一分鐘重新登入，renew_on（401、403、419、440、500）則指明哪些回應也視為已退出登入。"
+    },
+    "insert": "插入欄位",
+    "insertField": "向 {{label}} 插入欄位",
+    "unknownField": "沒有名為 {{names}} 的欄位。",
+    "option": {
+      "json": "JSON",
+      "form": "表單資料",
+      "cookie": "Cookie",
+      "header": "Header",
+      "query": "位址中的參數",
+      "any": "任何成功的回應"
+    },
+    "test": {
+      "title": "測試位址",
+      "lead": "「測試」按鈕所請求的網址。服務正常回應時為綠色，否則為紅色並給出原因。",
+      "path": "路徑",
+      "pathHelp": "連線位址之下的路徑。子資料夾中的路徑也可以。",
+      "expects": "視為成功"
+    },
+    "reads": {
+      "title": "nexdeck 可以請求的內容",
+      "lead": "此服務的卡片可以讀取的位址，每個位址有一個名稱。它們會在卡片編輯器的「資料」步驟中提供。",
+      "path": "路徑",
+      "label": "名稱",
+      "remove": "移除此項目",
+      "add": "新增位址",
+      "most": "最多 {{count}} 個位址。"
+    },
+    "preview": {
+      "title": "設定者看到的內容",
+      "lead": "{{name}} 連線的表單，目前的樣子。",
+      "untitled": "此整合",
+      "tls": "忽略 TLS 錯誤"
+    },
+    "extras": {
+      "title": "附加項",
+      "lead": "讓它像內建整合一樣好用的內容：圓點和狀態頁、執行的版本，以及與之對比的專案。全部為可選。",
+      "check": "檢查位址",
+      "checkHelp": "nexdeck 請求該路徑來判斷服務是否線上。留空則使用測試位址。",
+      "versionPath": "版本：路徑",
+      "versionPathHelp": "回應中包含版本名稱的路徑。按 JSON 讀取。",
+      "versionAt": "版本：回應中的位置",
+      "versionAtHelp": "欄位名稱，例如 version；巢狀在其他欄位內的用 release.version。",
+      "github": "GitHub 上的專案",
+      "githubHelp": "owner/name，或專案的 GitHub 位址。只有在「系統」「關於」中開啟「檢查更新」時，才會拿它的最新發布版本與目前版本比較。"
+    }
+  }
+}

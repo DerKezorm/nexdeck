@@ -21,7 +21,7 @@ from sqlalchemy import select
 
 from app.adapters.base import WidgetData
 from app.db import db_session
-from app.models import ActionLog, Conversation, ConversationTurn, HealthCheck, utcnow
+from app.models import ActionLog, Conversation, ConversationTurn, HealthCheck, User, utcnow
 from app.services import retention
 from app.services.assistant import chat, providers
 from app.services.collector import collector
@@ -239,6 +239,11 @@ def test_the_answer_is_in_the_language_of_the_person(client: TestClient, monkeyp
     monkeypatch.setattr(providers, "turn", script)
     client.post("/api/v1/assistant/chat", json={"text": "Alles gut?"}, headers=CSRF)
     assert "Answer in German." in script.systems[0]
+
+
+def test_traditional_chinese_is_not_cut_down_to_simplified() -> None:
+    assert "Answer in Traditional Chinese (Taiwan)." in chat.system_for(User(locale="zh-TW"))
+    assert "Answer in Simplified Chinese." in chat.system_for(User(locale="zh"))
 
 
 def test_the_history_is_cut_only_before_a_question() -> None:

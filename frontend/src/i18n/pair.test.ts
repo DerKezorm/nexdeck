@@ -3,7 +3,7 @@
  * where nobody is signed in the pair is English plus the language on screen,
  * else the browser's, else German.
  */
-import { accountPair, browserLanguage, guestPair, LANGUAGES, storedLanguage } from './index'
+import { accountPair, browserLanguage, guestPair, languageOfTag, LANGUAGES, storedLanguage } from './index'
 
 function browserAsks(...tags: string[]) {
   vi.spyOn(navigator, 'languages', 'get').mockReturnValue(tags)
@@ -68,6 +68,24 @@ describe('the pair where nobody is signed in', () => {
     browserAsks('tlh', 'la')
     expect(browserLanguage()).toBeNull()
     expect(guestPair('en')).toEqual(['en', 'de'])
+  })
+})
+
+describe('the Chinese of a browser', () => {
+  it('is Traditional (Taiwan) for Taiwan, Hong Kong, Macau and any Hant tag', () => {
+    for (const tag of ['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-TW', 'zh-Hant-HK', 'ZH-tw']) expect(languageOfTag(tag)).toBe('zh-TW')
+  })
+
+  it('is Simplified for every other Chinese tag', () => {
+    for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN']) expect(languageOfTag(tag)).toBe('zh')
+  })
+
+  it('reaches the guest pair', () => {
+    browserAsks('zh-Hant-TW', 'en')
+    expect(browserLanguage()).toBe('zh-TW')
+    expect(guestPair('en')).toEqual(['en', 'zh-TW'])
+    browserAsks('zh-CN', 'en')
+    expect(browserLanguage()).toBe('zh')
   })
 })
 

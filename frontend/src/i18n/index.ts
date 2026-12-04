@@ -35,6 +35,7 @@ export const LANGUAGES: Record<string, string> = {
   pt: 'Português (Brasil)',
   ru: 'Русский',
   zh: '简体中文',
+  'zh-TW': '繁體中文（台灣）',
   ja: '日本語',
   uk: 'Українська',
 }
@@ -49,6 +50,7 @@ const loaders: Record<string, () => Promise<{ default: Record<string, unknown> }
   pt: () => import('./pt.json'),
   ru: () => import('./ru.json'),
   zh: () => import('./zh.json'),
+  'zh-TW': () => import('./zh-TW.json'),
   ja: () => import('./ja.json'),
   uk: () => import('./uk.json'),
 }
@@ -64,6 +66,7 @@ const oidcLoaders: Record<string, () => Promise<{ default: unknown }>> = {
   pt: () => import('./oidc.pt.json'),
   ru: () => import('./oidc.ru.json'),
   zh: () => import('./oidc.zh.json'),
+  'zh-TW': () => import('./oidc.zh-TW.json'),
   ja: () => import('./oidc.ja.json'),
   uk: () => import('./oidc.uk.json'),
 }
@@ -83,6 +86,7 @@ const textLoaders: Record<string, () => Promise<{ default: unknown }>> = {
   pt: () => import('./texts.pt.json'),
   ru: () => import('./texts.ru.json'),
   zh: () => import('./texts.zh.json'),
+  'zh-TW': () => import('./texts.zh-TW.json'),
   ja: () => import('./texts.ja.json'),
   uk: () => import('./texts.uk.json'),
 }
@@ -97,6 +101,7 @@ const patternLoaders: Record<string, () => Promise<{ patterns: Pattern[] }>> = {
   pt: () => import('./patterns.pt'),
   ru: () => import('./patterns.ru'),
   zh: () => import('./patterns.zh'),
+  'zh-TW': () => import('./patterns.zh-TW'),
   ja: () => import('./patterns.ja'),
   uk: () => import('./patterns.uk'),
 }
@@ -131,12 +136,22 @@ export async function setLanguage(code: string): Promise<void> {
 /** The two buttons in the top bar of an account that has not chosen others. */
 export const DEFAULT_PAIR: [string, string] = ['en', 'de']
 
+/**
+ * A browser's language tag as one of nexdeck's codes: Traditional Chinese (zh-TW, zh-HK, zh-MO, any zh-Hant…)
+ * is zh-TW, every other Chinese zh, every other tag its language without the region.
+ */
+export function languageOfTag(tag: string): string {
+  const lower = (tag || '').toLowerCase()
+  if (/^zh-(tw|hk|mo|hant)(-|$)/.test(lower)) return 'zh-TW'
+  return lower.split('-')[0]
+}
+
 /** The first language the browser asks for that nexdeck speaks, if any. */
 export function browserLanguage(): string | null {
   try {
     const asked = navigator.languages?.length ? navigator.languages : [navigator.language]
     for (const tag of asked) {
-      const code = (tag || '').toLowerCase().split('-')[0]
+      const code = languageOfTag(tag)
       if (code in LANGUAGES) return code
     }
   } catch {
