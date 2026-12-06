@@ -249,6 +249,43 @@ Adapters marked **beta** in the interface have not been confirmed against a
 live instance yet. They are built against the documented API and recorded
 answers; a report with the service's version is welcome.
 
+### JSON API: SiteWatcher as an example
+
+[SiteWatcher](https://github.com/NikKurkov/sitewatcher) watches public
+websites, and each of its status pages answers with JSON under
+`/data?days=1` (or `?days=7`), with no token. Its own page is HTML, so put
+the whole data address into the connection, not the page:
+
+- **Base URL:** `https://<your-sitewatcher>/<page>/data?days=1`, for example
+  `https://monitoring.kurkov.dev/demo/data?days=1`; the request path of the
+  cards stays empty. With only the page's address, Test answers that the
+  service did not answer with JSON.
+
+A **value** card for all sites together:
+
+| Field | Value |
+|---|---|
+| Value path | `totals.success_percent` |
+| Label | `Availability, 24 h` |
+| Unit | `%` |
+| Decimals | `2` |
+| Warn below / Alarm below | `99.5` / `98`, or what suits your sites |
+| Badges | `Checks \| totals.sample_count` and `Failed \| totals.failed`, one per line |
+
+A **list** card with one row per site:
+
+| Field | Value |
+|---|---|
+| Items path | `domains` |
+| Title field | `domain` |
+| Subtitle field | `current_state` |
+| Value field | `totals.success_percent` |
+| Calculate | `round(value, 2)` |
+
+The percentage counts the checks of the whole window, so a check that failed
+hours ago still lowers it while the site is up again. What the site is doing
+now is `current_state` in the list, `available` while all is well.
+
 ### Texts
 
 Everything an adapter says is English: field labels, help texts, widget names
