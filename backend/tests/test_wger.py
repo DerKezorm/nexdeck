@@ -11,7 +11,7 @@ import respx
 
 from app.adapters import get_adapter
 from app.adapters.base import AuthFailed, Context
-from app.adapters.wger import WgerAdapter
+from app.adapters.wger import WgerAdapter, _shown
 
 WG = "http://wger.example.com"
 CONFIG = {"url": WG, "token": "made-up-key"}
@@ -85,3 +85,53 @@ async def test_the_connection_test(ctx: Context) -> None:
     respx.get(f"{WG}/api/v2/version/").mock(return_value=httpx.Response(200, json="2.7.0"))
     _server(ENTRIES)
     assert await get_adapter("wger").test(CONFIG, ctx) == "wger 2.7.0 answers with 7 weight entries."
+
+
+@respx.mock
+async def test_the_unit_is_read_as_often_as_the_entries(ctx: Context, monkeypatch: pytest.MonkeyPatch) -> None:
+    """#87: the profile was kept for an hour, the entries for a minute, so a switch to lb showed pounds labelled kg."""
+    _server(ENTRIES)
+    adapter = get_adapter("wger")
+    asked: dict[str, float] = {}
+    original = adapter._json
+
+    async def counting(config: dict[str, Any], ctx: Context, path: str, params: dict[str, Any] | None = None, cache: float = 60) -> Any:
+        asked[path] = cache
+        return await original(config, ctx, path, params, cache)
+
+    monkeypatch.setattr(adapter, "_json", counting)
+    await adapter.fetch("weight", CONFIG, {}, ctx)
+    assert asked["/userprofile/"] == asked["/weightentry/"]
+
+
+def test_pounds_from_kilograms() -> None:
+    unit, factor = _shown("kg", "lb")
+    data = WgerAdapter._weight(ENTRIES, unit, NOW, factor)
+    assert data.primary == {"label": "Weight", "value": "180.6", "unit": "lb"}
+    assert data.secondary[0] == {"label": "30 days", "value": "-2.6 lb"}
+    # Kept apart from the kilograms, so a chart never joins both into one line.
+    assert data.metrics == {"weight_lb": 180.56}
+
+
+@respx.mock
+async def test_kilograms_from_pounds(ctx: Context) -> None:
+    _server([entry("2026-09-11", "180.00"), entry("2026-09-09", "181.00")], unit="lb")
+    data = await get_adapter("wger").fetch("entries", CONFIG, {"limit": 1, "unit": "kg"}, ctx)
+    assert [(row["subtitle"], row["value"]) for row in data.items] == [("-0.5 kg", "81.6 kg")]
+    weight = await get_adapter("wger").fetch("weight", CONFIG, {"unit": "kg"}, ctx)
+    assert weight.primary["unit"] == "kg" and weight.metrics == {"weight": 81.65}
+
+
+@respx.mock
+async def test_as_in_wger_leaves_the_numbers_alone(ctx: Context) -> None:
+    _server(ENTRIES, unit="lb")
+    for options in ({}, {"unit": "wger"}, {"unit": "lb"}):
+        data = await get_adapter("wger").fetch("weight", CONFIG, options, ctx)
+        assert data.primary == {"label": "Weight", "value": "81.9", "unit": "lb"}
+        assert data.metrics == {"weight_lb": 81.9}
+
+
+def test_the_unit_option_is_on_both_cards() -> None:
+    for widget in WgerAdapter.widgets:
+        unit = next(field for field in widget.options if field.name == "unit")
+        assert unit.default == "wger" and [value for value, _label in unit.options] == ["wger", "kg", "lb"]

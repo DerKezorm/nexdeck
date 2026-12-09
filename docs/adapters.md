@@ -201,7 +201,7 @@ that one of twenty-one renderers draws.
 | Vikunja | due tasks, tasks | | API token with read_all for tasks and projects; the time zone for "today" is a field, because a token cannot read the user's own |
 | Kimai | time entries, booked time | stop a running timer | API token from Profile > API access |
 | Dawarich | distance, distance by month | | API key of the account; distances follow Dawarich's hourly calculation |
-| wger | weight, weigh-ins | | API key from the profile, sent as Token |
+| wger | weight, weigh-ins | | API key from the profile, sent as Token; each card shows the unit set in wger or, with its Unit option, kg or lb |
 | FileBrowser Quantum | storage | | an API token with the permission api, made in FileBrowser's settings; shares are counted when the token may read them |
 | Firefly III | money, subscriptions, budgets | | personal access token from Profile > OAuth |
 | Actual Budget | this month (left to budget, budgeted, spent, overspent categories), accounts (balances, on and off budget), categories (spent of the budget, overspent first) | | through [actual-http-api](https://github.com/jhonderson/actual-http-api), a second container next to Actual, because Actual has no API of its own: its URL, its API_KEY and the budget's sync ID (Settings > Show advanced settings), and for an end-to-end encrypted budget its password. Reads only |
