@@ -3,7 +3,15 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
-## Unreleased
+## 1.13.0 (2026-12-09)
+
+### Added
+
+- **wger in kilograms or pounds.** Both wger cards have a Unit option: as in wger, kg or lb. A card set to the other unit than wger's converts every weight and change, so the weight can read in pounds while wger keeps kilograms, or the other way round (#87).
+
+### Fixed
+
+- **wger shows pounds as pounds right after switching.** nexdeck kept wger's unit for an hour but the weigh-ins for a minute, so right after switching wger to lb the card showed pound values labelled kg. The unit is now read as often as the weigh-ins. The history of the weight is kept apart for each unit, so a chart never joins kilograms and pounds into one line (#87).
 
 ### Security
 

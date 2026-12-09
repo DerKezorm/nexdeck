@@ -2197,6 +2197,20 @@
         "A JSON API card keeps the decimals it is set to: a card set to 1 now shows 23.4 instead of 23.",
         "MCP clients that ask for a newer protocol version on their first message connect again."
       ]
+    },
+    "1.13.0": {
+      "lead": "wger shows your weight in kilograms or pounds, whichever unit wger is set to.",
+      "sections": [
+        {
+          "title": "wger in kilograms or pounds",
+          "body": "Both wger cards have a Unit option: as in wger, kg or lb. A card set to the other unit converts every weight and change, so the card can read pounds while wger keeps kilograms. Right after switching wger itself to pounds, the card now follows within a minute instead of showing pound values labelled kg for up to an hour.",
+          "path": "Edit a wger card > Unit"
+        }
+      ],
+      "smallTitle": "Also in this version",
+      "small": [
+        "The history of the weight is kept apart for kilograms and pounds, so a chart never joins both into one line."
+      ]
     }
   }
 }

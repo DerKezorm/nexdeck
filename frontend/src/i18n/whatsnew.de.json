@@ -2197,6 +2197,20 @@
         "Eine JSON-API-Karte hält sich an ihre Nachkommastellen: Bei 1 zeigt sie jetzt 23,4 statt 23.",
         "MCP-Clients, die schon in der ersten Nachricht eine neuere Protokollversion nennen, verbinden sich wieder."
       ]
+    },
+    "1.13.0": {
+      "lead": "wger zeigt dein Gewicht in Kilogramm oder Pfund, in welcher Einheit wger auch steht.",
+      "sections": [
+        {
+          "title": "wger in Kilogramm oder Pfund",
+          "body": "Beide wger-Karten haben die Option „Einheit“: wie in wger, kg oder lb. Steht eine Karte auf der anderen Einheit, rechnet sie jedes Gewicht und jede Änderung um, sodass die Karte Pfund zeigen kann, während wger bei Kilogramm bleibt. Wird wger selbst auf Pfund umgestellt, folgt die Karte jetzt binnen einer Minute, statt bis zu einer Stunde Pfundwerte mit „kg“ zu beschriften.",
+          "path": "wger-Karte bearbeiten > Einheit"
+        }
+      ],
+      "smallTitle": "Außerdem in dieser Version",
+      "small": [
+        "Der Verlauf des Gewichts wird für Kilogramm und Pfund getrennt geführt, sodass ein Diagramm nie beides zu einer Linie verbindet."
+      ]
     }
   }
 }
