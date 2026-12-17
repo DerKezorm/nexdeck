@@ -2211,6 +2211,20 @@
       "small": [
         "Der Verlauf des Gewichts wird für Kilogramm und Pfund getrennt geführt, sodass ein Diagramm nie beides zu einer Linie verbindet."
       ]
+    },
+    "1.14.0": {
+      "lead": "Silo kommt dazu: was darauf läuft, wie groß die Bibliothek ist, und ein Scan mit einem Tipp.",
+      "sections": [
+        {
+          "title": "Silo, als Beta",
+          "body": "Eine Silo-Verbindung zeigt jeden Stream auf dem Server mit Poster, Qualität und ob er umgewandelt wird, wie viele Filme, Serien und Einträge die Bibliothek hat, und jede Bibliothek mit einem Knopf, der sie scannt. Sie braucht den API-Schlüssel eines Administrators und Silos eigene Adresse auf Port 8090, nicht den Jellyfin-Port. Eine Beta: gebaut nach Silos API vor dessen 1.0.",
+          "path": "Einstellungen > Anbindungen > Silo"
+        }
+      ],
+      "smallTitle": "Außerdem in dieser Version",
+      "small": [
+        "Bauwerkzeuge: Vite 7.3.8 und semver 6.3.2. Beide laufen nur beim Bauen von nexdeck und sind nicht im Abbild."
+      ]
     }
   }
 }

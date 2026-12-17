@@ -2211,6 +2211,20 @@
       "small": [
         "The history of the weight is kept apart for kilograms and pounds, so a chart never joins both into one line."
       ]
+    },
+    "1.14.0": {
+      "lead": "Silo joins nexdeck: what plays on it, how big its library is, and a scan with one tap.",
+      "sections": [
+        {
+          "title": "Silo, in beta",
+          "body": "A Silo connection shows every stream on the server with its poster, quality and whether it transcodes, how many movies, series and items the library holds, and each library with a button that scans it. It needs an administrator's API key and Silo's own address on port 8090, not its Jellyfin port. A beta: built from Silo's API before its 1.0.",
+          "path": "Settings > Integrations > Silo"
+        }
+      ],
+      "smallTitle": "Also in this version",
+      "small": [
+        "Build tools: Vite 7.3.8 and semver 6.3.2. Both only run while nexdeck is built and are not in the image."
+      ]
     }
   }
 }

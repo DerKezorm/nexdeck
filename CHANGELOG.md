@@ -3,11 +3,15 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
-## Unreleased
+## 1.14.0 (2026-12-17)
 
 ### Added
 
 - **Silo.** What is playing on a Silo server, with every user's streams and their posters, how many movies, series and items its library holds, and its libraries with a scan of one or of all. Needs an administrator's API key and Silo's own address, not its Jellyfin port. A beta, built from Silo's API before its 1.0 (#88).
+
+### Security
+
+- **Build tools: Vite 7.3.8 and semver 6.3.2.** Vite 7.3.7 let a development server exposed to the network run code (GHSA-p4f5-76q4-ffq7), and semver 6.3.1 had a regular-expression denial of service in range parsing (GHSA-rfgr-cjwv-66j6). Both only run while the frontend is built and are not in the image.
 
 ## 1.13.0 (2026-12-09)
 
