@@ -121,3 +121,31 @@ async def test_a_key_that_is_refused_or_no_administrators_is_a_refusal(ctx: Cont
     respx.get(f"{API}/admin/system/build").mock(return_value=httpx.Response(status, json={"type": "permission_denied"}))
     with pytest.raises(AuthFailed):
         await get_adapter("silo").test(CONFIG, ctx)
+
+
+def _silo_resolver(ctx: Context):
+    """The collector's resolver, handing out one Silo as connection 3."""
+
+    async def resolve(integration_id: int):
+        if integration_id != 3:
+            raise AdapterError("no such integration", code="no_integration")
+        return get_adapter("silo"), CONFIG, ctx
+
+    return resolve
+
+
+@respx.mock
+@pytest.mark.parametrize(("target", "scanned"), [("2", ["2"]), ("3", None), ("99", None)])
+async def test_a_button_scans_only_a_library_silo_lists_as_enabled(ctx: Context, target: str, scanned: list[str] | None) -> None:
+    respx.get(f"{API}/libraries").mock(return_value=httpx.Response(200, json={"items": LIBRARIES, "page": {"has_more": False}}))
+    scan = respx.post(f"{API}/scan").mock(return_value=httpx.Response(202, json={"status": "accepted"}))
+    ctx.resolve_integration = _silo_resolver(ctx)
+    button = {"kind": "action", "service": "3", "deed": "rescan", "target": target}
+    if scanned is None:
+        with pytest.raises(AdapterError) as refused:
+            await get_adapter("core").action("button", "rescan", {"target": target}, {}, button, ctx)
+        assert refused.value.code == "no_such_target"
+        assert not scan.called
+    else:
+        await get_adapter("core").action("button", "rescan", {"target": target}, {}, button, ctx)
+        assert [json.loads(call.request.content)["library_id"] for call in scan.calls] == scanned
