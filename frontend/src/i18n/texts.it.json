@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "Ogni stampante con il suo stato, il suo lavoro e a che punto è la stampa.",
     "Print queue": "Coda di stampa",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "I lavori in attesa nella coda di Bambuddy, nell’ordine in cui partiranno, e quelli in stampa ora.",
-    "Empty shows the queue of every printer.": "Vuoto mostra la coda di tutte le stampanti."
+    "Empty shows the queue of every printer.": "Vuoto mostra la coda di tutte le stampanti.",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Cosa è in riproduzione su un server Silo, quanto è grande la sua libreria e la scansione di una libreria.",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "L'indirizzo dell'interfaccia web di Silo, porta 8090 di default. Non la porta Jellyfin 8096.",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "Una chiave d'account di un amministratore, da Settings > API Keys. Una chiave di profilo non ha il ruolo di amministratore."
   },
   "labels": {
     "Private resources": "Risorse private",

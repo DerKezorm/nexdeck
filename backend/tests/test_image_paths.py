@@ -132,11 +132,15 @@ async def real_paths(kind: str) -> list[str]:
         return [path[len("proxy:"):] for path in (kodi_module._art({"art": {"poster": "image://poster.jpg/"}}, "poster"),
                                                     kodi_module._art({"thumbnail": "image://video@%2fmedia%2fshow.jpg/"}, "thumb"),
                                                     kodi_module._art({"art": {"fanart": f"image://http%3a%2f%2fexample.com%2f{'a' * 200}.jpg/"}}, "fanart"))]
+    if kind == "silo":
+        silo = get_adapter("silo")
+        return _proxied([silo._art("/api/v2/artwork/items/42/poster/w342.webp?exp=1795503600&sig=AbC-d_9xYz0123456789ab"),
+                         silo._art("/api/v2/item-posters/movie-tmdb-278?exp=1795503600&sig=Zx_0-9aBcDeFgHiJkLmNoP")])
     return []
 
 
 #: The adapters that hand out pictures. A new one fails the guard below until it is named here with its real paths.
-PICTURE_ADAPTERS = {"plex", "jellyfin", "emby", "frigate", "reolink", "nexcanvas", "nexcrate", "kodi"}
+PICTURE_ADAPTERS = {"plex", "jellyfin", "emby", "frigate", "reolink", "nexcanvas", "nexcrate", "kodi", "silo"}
 
 #: Paths that act on a service or lead somewhere else, refused by every adapter.
 DANGEROUS = [
@@ -186,6 +190,14 @@ KNOWN_HARM = {
         "/tmdb/w342/../../3/movie/1", "/tmdb/original/abc.jpg", "/tmdb/w342/abc.jpg?api_key=other", "/tmdb/w342/abc.svg",
         "/caa/release/../../x", "/caa/release-group/not-a-uuid/front-500", f"/caa/release-group/{UUID.upper()}/front-500",
         "/api/v1/titles",
+    ],
+    "silo": [
+        "/api/v2/admin/sessions", "/api/v2/admin/stats", "/api/v2/libraries", "/api/v2/scan", "/api/v2/admin/system/build",
+        "/api/v2/artwork/../admin/sessions?exp=1795503600&sig=AbC", "/api/v2/artwork/items/../../admin/stats?exp=1&sig=a",
+        "/api/v2/item-posters/../admin/stats?exp=1&sig=a", "/api/v2/item-posters/a/b?exp=1&sig=a",
+        "/api/v2/artwork/items/42/poster/w342.webp?exp=1&sig=a&image_size=original",
+        "/api/v2/artwork/items/42/poster/w342.webp?exp=x&sig=a", "/api/v2/artwork/items/42/poster/w342.webp?exp=1&sig=a%2Fb",
+        "/api/v2/admin/backups/1/objects/db.dump?exp=1&sig=a", "/api/v2/admin/jobs/1/artifact?exp=1&sig=a",
     ],
 }
 

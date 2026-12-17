@@ -4319,6 +4319,10 @@
     "Every printer with its state, its job and how far the print has got.": "Кожен принтер з його станом, завданням і тим, наскільки просунувся друк.",
     "Print queue": "Черга друку",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Завдання в черзі Bambuddy в тому порядку, в якому вони почнуться, і ті, що друкуються зараз.",
-    "Empty shows the queue of every printer.": "Порожньо показує чергу всіх принтерів."
+    "Empty shows the queue of every printer.": "Порожньо показує чергу всіх принтерів.",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Що відтворюється на сервері Silo, розмір його бібліотеки та сканування бібліотеки.",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "Адреса вебінтерфейсу Silo, типово порт 8090. Не порт Jellyfin 8096.",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "Ключ облікового запису адміністратора, з Settings > API Keys. Ключ профілю не має прав адміністратора."
   }
 }

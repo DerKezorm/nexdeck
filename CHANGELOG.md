@@ -3,6 +3,12 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
+## Unreleased
+
+### Added
+
+- **Silo.** What is playing on a Silo server, with every user's streams and their posters, how many movies, series and items its library holds, and its libraries with a scan of one or of all. Needs an administrator's API key and Silo's own address, not its Jellyfin port. A beta, built from Silo's API before its 1.0 (#88).
+
 ## 1.13.0 (2026-12-09)
 
 ### Added

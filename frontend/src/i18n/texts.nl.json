@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "Elke printer met zijn status, zijn taak en hoe ver de print is.",
     "Print queue": "Printwachtrij",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "De taken in de wachtrij van Bambuddy, in de volgorde waarin ze starten, en de taken die nu printen.",
-    "Empty shows the queue of every printer.": "Leeg toont de wachtrij van alle printers."
+    "Empty shows the queue of every printer.": "Leeg toont de wachtrij van alle printers.",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Wat er op een Silo-server speelt, hoe groot de bibliotheek is, en een scan van een bibliotheek.",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "Het adres van de webinterface van Silo, standaard poort 8090. Niet de Jellyfin-poort 8096.",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "Een accountsleutel van een beheerder, uit Settings > API Keys. Een profielsleutel heeft geen beheerdersrol."
   },
   "labels": {
     "Private resources": "Privé-resources",

@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "Chaque imprimante avec son état, sa tâche et l’avancement de l’impression.",
     "Print queue": "File d’impression",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Les tâches qui attendent dans la file de Bambuddy, dans l’ordre où elles démarreront, et celles qui s’impriment maintenant.",
-    "Empty shows the queue of every printer.": "Vide affiche la file de toutes les imprimantes."
+    "Empty shows the queue of every printer.": "Vide affiche la file de toutes les imprimantes.",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Ce qui est lu sur un serveur Silo, la taille de sa bibliothèque et l'analyse d'une bibliothèque.",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "L'adresse de l'interface web de Silo, port 8090 par défaut. Pas le port Jellyfin 8096.",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "Une clé de compte d'un administrateur, depuis Settings > API Keys. Une clé de profil n'a pas de rôle d'administrateur."
   },
   "labels": {
     "Private resources": "Ressources privées",

@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "すべてのプリンターの状態、ジョブ、印刷の進み具合。",
     "Print queue": "印刷キュー",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Bambuddy のキューで待っているジョブを開始順に、そして今印刷中のジョブ。",
-    "Empty shows the queue of every printer.": "空欄ならすべてのプリンターのキューを表示します。"
+    "Empty shows the queue of every printer.": "空欄ならすべてのプリンターのキューを表示します。",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Silo サーバーで再生中のもの、ライブラリの規模、ライブラリのスキャン。",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "Silo の Web 画面のアドレス。既定はポート 8090。Jellyfin のポート 8096 ではありません。",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "管理者のアカウントキー。Settings > API Keys で作成します。プロファイルキーには管理者権限がありません。"
   },
   "labels": {
     "Private resources": "プライベートリソース",

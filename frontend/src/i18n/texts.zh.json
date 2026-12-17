@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "每台打印机的状态、任务和打印进度。",
     "Print queue": "打印队列",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Bambuddy 队列中等待的任务，按开始顺序排列，以及正在打印的任务。",
-    "Empty shows the queue of every printer.": "留空则显示所有打印机的队列。"
+    "Empty shows the queue of every printer.": "留空则显示所有打印机的队列。",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Silo 服务器上正在播放的内容、媒体库的规模，以及媒体库扫描。",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "Silo 网页界面的地址，默认端口 8090。不是 Jellyfin 端口 8096。",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "管理员的账户密钥，在 Settings > API Keys 中创建。配置文件密钥没有管理员权限。"
   },
   "labels": {
     "Private resources": "私有资源",

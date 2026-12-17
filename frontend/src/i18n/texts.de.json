@@ -2765,7 +2765,11 @@
     "Every printer with its state, its job and how far the print has got.": "Jeder Drucker mit seinem Zustand, seinem Auftrag und wie weit der Druck ist.",
     "Print queue": "Druckwarteschlange",
     "The jobs waiting in Bambuddy's queue, in the order they will start, and the ones printing now.": "Die Aufträge in Bambuddys Warteschlange in der Reihenfolge, in der sie starten, und die, die gerade drucken.",
-    "Empty shows the queue of every printer.": "Leer zeigt die Warteschlange aller Drucker."
+    "Empty shows the queue of every printer.": "Leer zeigt die Warteschlange aller Drucker.",
+    "Silo": "Silo",
+    "What is playing on a Silo server, the size of its library, and a scan of a library.": "Was auf einem Silo-Server läuft, wie groß seine Bibliothek ist, und ein Scan einer Bibliothek.",
+    "The address of Silo's web interface, port 8090 by default. Not the Jellyfin port 8096.": "Die Adresse von Silos Weboberfläche, ab Werk Port 8090. Nicht der Jellyfin-Port 8096.",
+    "An account key of an administrator, from Settings > API Keys. A profile key holds no admin role.": "Ein Kontoschlüssel eines Administrators, aus Settings > API Keys. Ein Profilschlüssel hat keine Admin-Rechte."
   },
   "labels": {
     "Private resources": "Private Ressourcen",
