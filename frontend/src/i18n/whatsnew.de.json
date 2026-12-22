@@ -2225,6 +2225,21 @@
       "small": [
         "Bauwerkzeuge: Vite 7.3.8 und semver 6.3.2. Beide laufen nur beim Bauen von nexdeck und sind nicht im Abbild."
       ]
+    },
+    "1.15.0": {
+      "lead": "Dawarich zeigt deine Strecken in Kilometern oder Meilen, je nachdem, was in deinem Konto eingestellt ist.",
+      "sections": [
+        {
+          "title": "Dawarich in Kilometern oder Meilen",
+          "body": "Beide Dawarich-Karten haben die Option „Einheit“: wie in Dawarich, km oder mi. Bisher zeigten sie immer Kilometer. Steht dein Dawarich-Konto auf Meilen, zeigen die Karten ab jetzt ohne weiteres Zutun Meilen; eine Karte lässt sich auch auf die andere Einheit stellen.",
+          "path": "Dawarich-Karte bearbeiten > Einheit"
+        }
+      ],
+      "smallTitle": "Außerdem in dieser Version",
+      "small": [
+        "Der Verlauf der Strecke wird für Kilometer und Meilen getrennt geführt, sodass ein Diagramm nie beides zu einer Linie verbindet. Eine Karte, die auf Meilen wechselt, beginnt einen neuen Verlauf.",
+        "Testwerkzeug: parse5 8.1.1. Es läuft nur in nexdecks eigenen Tests und ist nicht im Abbild."
+      ]
     }
   }
 }

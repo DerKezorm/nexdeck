@@ -2225,6 +2225,21 @@
       "small": [
         "Build tools: Vite 7.3.8 and semver 6.3.2. Both only run while nexdeck is built and are not in the image."
       ]
+    },
+    "1.15.0": {
+      "lead": "Dawarich shows your distances in kilometres or miles, whichever unit your account is set to.",
+      "sections": [
+        {
+          "title": "Dawarich in kilometres or miles",
+          "body": "Both Dawarich cards have a Unit option: as in Dawarich, km or mi. Until now they always showed kilometres. If your Dawarich account is set to miles, the cards show miles from now on without a change; a card can also be set to the other unit than Dawarich's.",
+          "path": "Edit a Dawarich card > Unit"
+        }
+      ],
+      "smallTitle": "Also in this version",
+      "small": [
+        "The history of the distance is kept apart for kilometres and miles, so a chart never joins both into one line. A card that switches to miles starts a new history.",
+        "Test tool: parse5 8.1.1. It only runs in nexdeck's own tests and is not in the image."
+      ]
     }
   }
 }

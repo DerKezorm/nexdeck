@@ -3,6 +3,16 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
+## 1.15.0 (2026-12-22)
+
+### Added
+
+- **Dawarich in kilometres or miles.** Both Dawarich cards have a Unit option: as in Dawarich, km or mi. Dawarich's API answers in kilometres whatever its own setting says, so the cards showed kilometres to everyone; they now read the unit of the account and convert. An account set to miles therefore shows miles after the update without touching a card. The history of the distance is kept apart for each unit, so a chart never joins kilometres and miles into one line and starts anew in miles (#89).
+
+### Security
+
+- **Test tool: parse5 8.1.1.** parse5 8.0.1 could be made to hang by malformed text (GHSA-wp8c-jm64-5g84). It only runs in nexdeck's own tests and is not in the image.
+
 ## 1.14.0 (2026-12-17)
 
 ### Added
