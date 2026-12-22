@@ -201,7 +201,7 @@ that one of twenty-one renderers draws.
 | Grocy | stock to watch, pantry | | API key from Manage API keys |
 | Vikunja | due tasks, tasks | | API token with read_all for tasks and projects; the time zone for "today" is a field, because a token cannot read the user's own |
 | Kimai | time entries, booked time | stop a running timer | API token from Profile > API access |
-| Dawarich | distance, distance by month | | API key of the account; distances follow Dawarich's hourly calculation |
+| Dawarich | distance, distance by month | | API key of the account; distances follow Dawarich's hourly calculation; each card shows the unit set in Dawarich or, with its Unit option, km or mi |
 | wger | weight, weigh-ins | | API key from the profile, sent as Token; each card shows the unit set in wger or, with its Unit option, kg or lb |
 | FileBrowser Quantum | storage | | an API token with the permission api, made in FileBrowser's settings; shares are counted when the token may read them |
 | Firefly III | money, subscriptions, budgets | | personal access token from Profile > OAuth |
