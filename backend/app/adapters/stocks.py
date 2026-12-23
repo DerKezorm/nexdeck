@@ -19,7 +19,7 @@ AGENT = "Mozilla/5.0 (compatible; nexdeck/0.1; +https://github.com/DerKezorm/nex
 PRESETS = {
     "indices": "^GDAXI\n^GSPC\n^IXIC",
     "tech": "AAPL\nMSFT\nNVDA\nGOOGL",
-    "crypto": "BTC-EUR\nETH-EUR",
+    "crypto": "BTC-EUR\nETH-EUR\nXNO-EUR",
     "": "",
 }
 PRESET_OPTIONS = (

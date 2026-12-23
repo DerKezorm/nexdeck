@@ -269,6 +269,15 @@ async def test_one_dead_symbol_does_not_empty_the_card(ctx: Context) -> None:
     assert data.status == "ok" and "NOPE" in str(data.meta["failures"])
 
 
+@respx.mock
+async def test_the_crypto_set_asks_yahoo_for_bitcoin_ether_and_nano(ctx: Context) -> None:
+    for symbol, name in (("BTC-EUR", "Bitcoin EUR"), ("ETH-EUR", "Ethereum EUR"), ("XNO-EUR", "Nano EUR")):
+        respx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}").mock(return_value=httpx.Response(200, json=_chart(110.0, 100.0, name)))
+    data = await get_adapter("stocks").fetch("quotes", {}, {"preset": "crypto"}, ctx)
+    assert [item["subtitle"] for item in data.items] == ["BTC-EUR", "ETH-EUR", "XNO-EUR"]
+    assert data.items[2]["title"] == "Nano EUR" and data.status == "ok"
+
+
 # -- twitch --------------------------------------------------------------------
 
 TWITCH_CONFIG = {"client_id": "cid", "client_secret": "secret"}
