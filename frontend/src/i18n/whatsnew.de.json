@@ -2240,6 +2240,19 @@
         "Der Verlauf der Strecke wird für Kilometer und Meilen getrennt geführt, sodass ein Diagramm nie beides zu einer Linie verbindet. Eine Karte, die auf Meilen wechselt, beginnt einen neuen Verlauf.",
         "Testwerkzeug: parse5 8.1.1. Es läuft nur in nexdecks eigenen Tests und ist nicht im Abbild."
       ]
+    },
+    "1.15.1": {
+      "lead": "Die Pocket-ID-Karten arbeiten mit Pocket ID 3.",
+      "sections": [
+        {
+          "title": "Pocket ID 3",
+          "body": "Pocket ID 3 hat die Nutzerliste und das Protokoll an neue Adressen verlegt, darum schlugen nach dem Update beide Karten und der Verbindungstest fehl. Jetzt gehen sie wieder, auch weiterhin mit Pocket ID 2. Ein Schlüssel von Pocket ID 3 mit ausgewählten Berechtigungen braucht users:read für die Nutzer und audit-logs:read für die letzten Anmeldungen; fehlt eine, nennt die Karte sie jetzt."
+        }
+      ],
+      "smallTitle": "Außerdem in dieser Version",
+      "small": [
+        "Eine selbst gebaute Karte, die bei Pocket ID /api/users oder /api/audit-logs/all abfragt, braucht unter Pocket ID 3 die neuen Adressen: /api/admin/users und /api/admin/audit-logs."
+      ]
     }
   }
 }

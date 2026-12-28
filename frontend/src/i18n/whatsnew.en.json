@@ -2240,6 +2240,19 @@
         "The history of the distance is kept apart for kilometres and miles, so a chart never joins both into one line. A card that switches to miles starts a new history.",
         "Test tool: parse5 8.1.1. It only runs in nexdeck's own tests and is not in the image."
       ]
+    },
+    "1.15.1": {
+      "lead": "The Pocket ID cards work with Pocket ID 3.",
+      "sections": [
+        {
+          "title": "Pocket ID 3",
+          "body": "Pocket ID 3 moved its user list and its audit log to new addresses, so both cards and the connection test failed after the upgrade. They work again, and Pocket ID 2 still does. A key of Pocket ID 3 with chosen permissions needs users:read for Users and audit-logs:read for Recent sign-ins; if one is missing, the card now says which."
+        }
+      ],
+      "smallTitle": "Also in this version",
+      "small": [
+        "A card you built yourself that asks Pocket ID for /api/users or /api/audit-logs/all needs the new addresses under Pocket ID 3: /api/admin/users and /api/admin/audit-logs."
+      ]
     }
   }
 }
