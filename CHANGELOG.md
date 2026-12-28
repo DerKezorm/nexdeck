@@ -3,6 +3,12 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
+## Unreleased
+
+### Fixed
+
+- **Pocket ID 3.** Pocket ID 3 moved its user list and its audit log to new addresses, so both cards and the connection test failed after the upgrade. nexdeck asks for the new ones first and falls back to those of Pocket ID 2, so both versions work, and it notices when Pocket ID is upgraded while nexdeck keeps running. A key that lacks a permission is now told which one: Users needs `users:read`, Recent sign-ins `audit-logs:read` (#92).
+
 ## 1.15.0 (2026-12-22)
 
 ### Added

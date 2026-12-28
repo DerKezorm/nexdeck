@@ -3,16 +3,30 @@
 Measured against Pocket ID 2.14.0 on 11.09.2026, with the static key of the
 container, three users (an administrator, a user, a disabled user) and sign-ins
 made with one-time login codes, the only kind that works without a browser.
+Measured again on 28.12.2026 against 3.5.0 and 2.19.3.
+
+⚠️ Pocket ID 3 moved what an administrator reads: ``/api/users`` became
+``/api/admin/users`` and ``/api/audit-logs/all`` became
+``/api/admin/audit-logs``. Each version answers the other one's paths with 404
+``{"error": "API endpoint not found"}``, whatever the key. So the paths of 3
+are asked first and those of 2 on a 404, and what worked is remembered.
+Fields, filters, sorting and pages stayed the same.
+
+⚠️ A key of Pocket ID 3 can hold single permissions: the users need
+``users:read``, the sign-ins ``audit-logs:read``. Without it, and for the key
+of a user who is not an administrator, the answer is 403 ``forbidden`` with the
+missing one in ``details.required_scope``. ``STATIC_API_KEY`` belongs to no
+user in 3 and is not in the user list any more.
 
 ⚠️ The key goes as ``X-API-KEY``. None, a made-up one and a bearer token all
 get 401 ``{"code": "not_signed_in"}``. A key of a user who is not an
-administrator gets 403 ``{"code": "forbidden"}`` for ``/api/users`` and
-``/api/audit-logs/all``; both cards need an administrator's key.
+administrator gets 403 ``{"code": "forbidden"}`` for the users and for the
+audit log of everyone; both cards need an administrator's key.
 
 ⚠️ No key makes another key: ``POST /api/api-keys`` with an API key gets 403
 ``api_key_auth_not_allowed``. A key comes from a signed-in session. Without a
 browser that is a one-time login code, made by an administrator's key with
-``POST /api/users/<id>/one-time-access-token`` or on the container with
+``POST /api/users/<id>/one-time-access-token`` (under ``/api/admin`` in 3) or on the container with
 ``pocket-id one-time-access-token <user>``, and exchanged at
 ``POST /api/one-time-access-token/<code>`` for an ``access_token`` cookie.
 ``STATIC_API_KEY`` in the environment is the other way: it acts as an
@@ -37,6 +51,8 @@ import time
 from datetime import datetime
 from typing import Any
 
+import httpx
+
 from .base import (
     Adapter,
     AdapterError,
@@ -53,6 +69,9 @@ from .base import (
 SIGN_IN_EVENTS = {"SIGN_IN": "Passkey", "TOKEN_SIGN_IN": "Login code", "REMOTE_SIGN_IN": "Other device"}
 #: The administrator STATIC_API_KEY makes; not a person.
 STATIC_USER_ID = "00000000-0000-0000-0000-000000000000"
+#: Where a list is in Pocket ID 3 and where it was in 2, and the permission a key of 3 needs for it.
+USERS = ("/admin/users", "/users", "users:read")
+AUDIT_LOG = ("/admin/audit-logs", "/audit-logs/all", "audit-logs:read")
 
 
 def _seconds(raw: Any) -> float | None:
@@ -89,15 +108,19 @@ class PocketIdAdapter(Adapter):
                    renderer="value", default_size=(3, 2), refresh_seconds=600, metrics=("users",)),
     )
 
-    async def _json(self, config: dict[str, Any], ctx: Context, path: str, params: dict[str, Any] | None = None, cache: float = 30) -> Any:
-        response = await ctx.request(
+    async def _get(self, config: dict[str, Any], ctx: Context, path: str, params: dict[str, Any] | None = None, cache: float = 30) -> httpx.Response:
+        return await ctx.request(
             "GET", f"{base_url(config)}/api{path}", headers={"X-API-KEY": str(config.get("api_key") or "")},
             params=params, verify=not config.get("insecure"), cache_seconds=cache, auth_errors=False,
         )
+
+    @staticmethod
+    def _read(response: httpx.Response, permission: str = "") -> Any:
         if response.status_code == 401:
             raise AuthFailed("Pocket ID rejected the API key.")
         if response.status_code == 403:
-            raise AuthFailed("Pocket ID refused: this key does not belong to an administrator.")
+            needs = f" and, in Pocket ID 3, have the permission {permission}" if permission else ""
+            raise AuthFailed(f"Pocket ID refused: the key has to belong to an administrator{needs}.")
         if response.status_code >= 400:
             raise AdapterError(f"Pocket ID answered with HTTP {response.status_code}.", code="http_error",
                                hint="Check the URL; it is the address of Pocket ID itself, without /api.")
@@ -107,18 +130,27 @@ class PocketIdAdapter(Adapter):
             raise AdapterError("Pocket ID did not answer with JSON.", code="not_json",
                                hint="The URL probably points at the web interface under another path, or at something else.") from error
 
-    async def _page(self, config: dict[str, Any], ctx: Context, path: str, params: dict[str, Any], cache: float = 30) -> dict[str, Any]:
-        answer = await self._json(config, ctx, path, params, cache)
+    async def _page(self, config: dict[str, Any], ctx: Context, where: tuple[str, str, str], params: dict[str, Any], cache: float = 30) -> dict[str, Any]:
+        moved, former, permission = where
+        # ⚠️ Remembered per address, not for good: a Pocket ID upgraded under a running nexdeck
+        # answers the remembered path with 404, and the other one is asked again.
+        key = f"pocketid.former:{base_url(config)}"
+        paths = (former, moved) if ctx.cache.get(key) else (moved, former)
+        response = await self._get(config, ctx, paths[0], params, cache)
+        if response.status_code == 404:
+            response = await self._get(config, ctx, paths[1], params, cache)
+            ctx.cache[key] = paths[1] == former
+        answer = self._read(response, permission)
         if not isinstance(answer, dict) or not isinstance(answer.get("data"), list):
             raise AdapterError("This address answers, but not the way Pocket ID does.", code="not_pocketid")
         return answer
 
     async def _users(self, config: dict[str, Any], ctx: Context, cache: float = 300) -> list[dict[str, Any]]:
-        page = await self._page(config, ctx, "/users", {"pagination[limit]": 100}, cache)
+        page = await self._page(config, ctx, USERS, {"pagination[limit]": 100}, cache)
         return [one for one in page["data"] if isinstance(one, dict)]
 
     async def test(self, config: dict[str, Any], ctx: Context) -> str:
-        version = await self._json(config, ctx, "/version/current", cache=0)
+        version = self._read(await self._get(config, ctx, "/version/current", cache=0))
         users = await self._users(config, ctx, cache=0)
         number = (version or {}).get("currentVersion", "?") if isinstance(version, dict) else "?"
         return f"Pocket ID {number} answers with {len(_people(users))} users."
@@ -130,7 +162,7 @@ class PocketIdAdapter(Adapter):
         params: dict[str, Any] = {"sort[column]": "createdAt", "sort[direction]": "desc", "pagination[limit]": limit}
         for index, event in enumerate(SIGN_IN_EVENTS):
             params[f"filters[event][{index}]"] = event
-        page = await self._page(config, ctx, "/audit-logs/all", params, cache=30)
+        page = await self._page(config, ctx, AUDIT_LOG, params, cache=30)
         return self._signins(page, time.time())
 
     # -- the cards -----------------------------------------------------------

@@ -2496,13 +2496,13 @@
  ],
  "pocketid": [
   {
-   "path": "/api/audit-logs/all?sort%5Bcolumn%5D=createdAt&sort%5Bdirection%5D=desc&pagination%5Blimit%5D=10&filters%5Bevent%5D%5B0%5D=SIGN_IN&filters%5Bevent%5D%5B1%5D=TOKEN_SIGN_IN&filters%5Bevent%5D%5B2%5D=REMOTE_SIGN_IN",
+   "path": "/api/admin/audit-logs?sort%5Bcolumn%5D=createdAt&sort%5Bdirection%5D=desc&pagination%5Blimit%5D=10&filters%5Bevent%5D%5B0%5D=SIGN_IN&filters%5Bevent%5D%5B1%5D=TOKEN_SIGN_IN&filters%5Bevent%5D%5B2%5D=REMOTE_SIGN_IN",
    "widgets": [
     "signins"
    ]
   },
   {
-   "path": "/api/users?pagination%5Blimit%5D=100",
+   "path": "/api/admin/users?pagination%5Blimit%5D=100",
    "widgets": [
     "summary"
    ]

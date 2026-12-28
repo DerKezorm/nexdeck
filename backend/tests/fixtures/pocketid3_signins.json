@@ -1,0 +1,40 @@
+{
+ "data": [
+  {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "createdAt": "2026-12-28T08:16:26Z",
+   "event": "TOKEN_SIGN_IN",
+   "ipAddress": "127.0.0.1",
+   "country": "Internal Network",
+   "city": "LAN",
+   "device": "Firefox on Linux x86_64",
+   "userID": "00000000-0000-4000-8000-000000000002",
+   "username": "bob",
+   "actorType": "user",
+   "actorID": "00000000-0000-4000-8000-000000000002",
+   "actorName": "bob",
+   "data": {}
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "createdAt": "2026-12-28T08:16:26Z",
+   "event": "TOKEN_SIGN_IN",
+   "ipAddress": "127.0.0.1",
+   "country": "Internal Network",
+   "city": "LAN",
+   "device": "Firefox on Linux x86_64",
+   "userID": "00000000-0000-4000-8000-000000000001",
+   "username": "alice",
+   "actorType": "user",
+   "actorID": "00000000-0000-4000-8000-000000000001",
+   "actorName": "alice",
+   "data": {}
+  }
+ ],
+ "pagination": {
+  "totalPages": 1,
+  "totalItems": 2,
+  "currentPage": 1,
+  "itemsPerPage": 10
+ }
+}

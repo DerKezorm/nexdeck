@@ -1,0 +1,58 @@
+{
+ "data": [
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "username": "alice",
+   "email": "alice@example.com",
+   "emailVerified": true,
+   "firstName": "Alice",
+   "lastName": "Test",
+   "displayName": "Alice",
+   "isAdmin": true,
+   "locale": null,
+   "customClaims": [],
+   "userGroups": [],
+   "ldapId": null,
+   "disabled": false,
+   "emailUnconfirmed": false
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "username": "bob",
+   "email": "bob@example.com",
+   "emailVerified": true,
+   "firstName": "Bob",
+   "lastName": "Test",
+   "displayName": "Bob",
+   "isAdmin": false,
+   "locale": null,
+   "customClaims": [],
+   "userGroups": [],
+   "ldapId": null,
+   "disabled": false,
+   "emailUnconfirmed": false
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "username": "carl",
+   "email": "carl@example.com",
+   "emailVerified": true,
+   "firstName": "Carl",
+   "lastName": "Test",
+   "displayName": "Carl",
+   "isAdmin": false,
+   "locale": null,
+   "customClaims": [],
+   "userGroups": [],
+   "ldapId": null,
+   "disabled": true,
+   "emailUnconfirmed": false
+  }
+ ],
+ "pagination": {
+  "totalPages": 1,
+  "totalItems": 3,
+  "currentPage": 1,
+  "itemsPerPage": 100
+ }
+}
