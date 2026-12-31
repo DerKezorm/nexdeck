@@ -19,6 +19,7 @@ import math
 import re
 import socket
 import time
+import unicodedata
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from typing import Any, Literal
@@ -1149,7 +1150,6 @@ FORBIDDEN_HOSTS = frozenset({
     "metadata.google.internal",
     "metadata.goog",
     "fd00:ec2::254",
-    "[fd00:ec2::254]",
 })
 
 
@@ -1160,25 +1160,44 @@ def _address(host: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
         return None
 
 
+def _plain_host(host: str) -> str:
+    """A host the way the resolver reads it: no brackets, no zone, no dot at the end, wide characters as plain ones.
+
+    ⚠️ The encoding of international names turns ``１２７。0。0。1`` into ``127.0.0.1`` on the way to the connection,
+    so a rule that compares what was typed has to do the same first.
+    """
+    text = unicodedata.normalize("NFKC", host).replace("\u3002", ".").strip().strip("[]")
+    return text.split("%", 1)[0].rstrip(".").lower()
+
+
+def _is_metadata(host: str) -> bool:
+    """One of ``FORBIDDEN_HOSTS``, by name or by address, however the address is spelled."""
+    numeric = _numeric_host(host)
+    return _plain_host(host) in FORBIDDEN_HOSTS or (numeric is not None and str(numeric) in FORBIDDEN_HOSTS)
+
+
 def _is_link_local(host: str) -> bool:
     """169.254.0.0/16 and fe80::/10: never a service, on any installation."""
-    parsed = _address(host)
+    parsed = _numeric_host(host)
     return parsed is not None and parsed.is_link_local
 
 
 def _is_loopback(host: str) -> bool:
-    """127.0.0.0/8, ::1, and the names that mean loopback by definition.
+    """127.0.0.0/8, ::1, the unspecified address, and the names that mean loopback by definition.
 
     ⚠️ Only literal addresses were read, so ``http://localhost:8000`` walked
     through the member rule until 12.09.2026. ``localhost`` and every name
     under it are loopback by RFC 6761 without asking any DNS, which keeps this
     free of the lookup ``guard_outbound`` explains it cannot afford.
+
+    ⚠️ Until 1.15.2 only the dotted quad was read as an address, so ``127.1``, ``2130706433`` and ``0x7f000001``
+    walked through (reported privately by ucsurf). ``0.0.0.0`` and ``::`` reach the machine itself on Linux.
     """
-    name = host.strip("[]").rstrip(".").lower()
+    name = _plain_host(host)
     if name == "localhost" or name.endswith(".localhost"):
         return True
-    parsed = _address(host)
-    return parsed is not None and parsed.is_loopback
+    parsed = _numeric_host(host)
+    return parsed is not None and (parsed.is_loopback or parsed.is_unspecified)
 
 
 def _barred_message(what: str) -> AdapterError:
@@ -1233,7 +1252,7 @@ def guard_outbound(url: str) -> None:
     host = (split.hostname or "").lower()
     if not host:
         raise AdapterError("That address names no host.", code="bad_url")
-    if host.strip("[]") in {entry.strip("[]") for entry in FORBIDDEN_HOSTS}:
+    if _is_metadata(host):
         raise _barred_message("That address")
     if _is_link_local(host):
         raise _barred_message(host)
@@ -1267,12 +1286,13 @@ def _numeric_host(host: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | 
 
     ⚠️ The resolver of the system reads these forms (``inet_aton``), ``ipaddress`` does not. Reading only the dotted
     quad let ``http://0.0.0.0/``, ``http://127.1/`` and ``http://2852039166/`` (the metadata address) through
-    (found in the review of KARTEN-2 and KARTEN-6, 25.10.2026).
+    (found in the review of KARTEN-2 and KARTEN-6, 25.10.2026). An IPv4 address inside an IPv6 one
+    (``::ffff:127.0.0.1``) comes back as the IPv4 address it reaches.
     """
-    text = host.strip("[]")
+    text = _plain_host(host)
     parsed = _address(text)
     if parsed is not None:
-        return parsed
+        return getattr(parsed, "ipv4_mapped", None) or parsed
     try:
         return ipaddress.IPv4Address(socket.inet_aton(text))
     except (OSError, ValueError):
@@ -1296,7 +1316,7 @@ def guard_external_target(url: str) -> None:
     """The strictest rule: for an address that came out of a card's data, not from the person who runs nexdeck."""
     guard_outbound(url)
     host = (urlsplit(url if "://" in url else f"http://{url}").hostname or "").lower()
-    name = host.rstrip(".")
+    name = _plain_host(host)
     if name == "localhost" or name.endswith(".localhost") or name.endswith(".internal") or name.endswith(".local"):
         raise _barred_message(host)
     numeric = _numeric_host(host)

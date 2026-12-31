@@ -24,6 +24,7 @@ import pytest
 
 from app import config
 from app.adapters.base import AdapterError, guard_member_target, guard_outbound, outbound_client
+from app.services import health
 
 
 @pytest.fixture(autouse=True)
@@ -41,6 +42,19 @@ BARRED_FOR_EVERYONE = [
     "https://169.254.1.1/",
     "http://metadata.google.internal/computeMetadata/v1/",
     "http://[fd00:ec2::254]/latest/",
+    # ⚠️ The same addresses as the resolver reads them too. They walked through until 1.15.2, because only the
+    # usual spelling was read.
+    "http://2852039166/latest/meta-data/",
+    "http://0xa9fea9fe/latest/meta-data/",
+    "http://0251.0376.0251.0376/latest/meta-data/",
+    "http://169.254.43518/latest/meta-data/",
+    "http://169.254.169.254./latest/meta-data/",
+    "http://169\u3002254\u3002169\u3002254/latest/meta-data/",
+    "http://[::ffff:169.254.169.254]/latest/meta-data/",
+    "http://[::ffff:a9fe:a9fe]/latest/meta-data/",
+    "http://[fd00:ec2:0:0:0:0:0:254]/latest/",
+    "http://metadata.google.internal./computeMetadata/v1/",
+    "http://[fe80::1%25eth0]/",
 ]
 
 #: Barred only where a member typed the address.
@@ -53,6 +67,21 @@ BARRED_FOR_MEMBERS = [
     "http://localhost:8000/api/v1/boards",
     "http://LOCALHOST/",
     "http://api.localhost:9000/",
+    # Loopback in the spellings the resolver reads as well, and the unspecified address, which is the machine itself.
+    "http://127.1:8000/api/v1/boards",
+    "http://127.1./api/v1/boards",
+    "http://2130706433:8000/api/v1/boards",
+    "http://0x7f000001:8000/api/v1/boards",
+    "http://0x7f.1:8000/api/v1/boards",
+    "http://0177.0.0.1:8000/api/v1/boards",
+    "http://127\u30020\u30020\u30021:8000/api/v1/boards",
+    "http://\uff11\uff12\uff17.0.0.1:8000/api/v1/boards",
+    "http://\uff4cocalhost:8000/api/v1/boards",
+    "http://0.0.0.0:8000/api/v1/boards",
+    "http://0:8000/",
+    "http://[::]:8000/api/v1/boards",
+    "http://[::ffff:127.0.0.1]:8000/api/v1/boards",
+    "http://[::ffff:7f00:1]:8000/api/v1/boards",
 ]
 
 ALLOWED = [
@@ -60,6 +89,10 @@ ALLOWED = [
     "http://172.16.4.9/",
     "https://ntfy.example.com/topic",
     "http://nas.local:5000/",
+    "http://10.1:8080/",
+    "http://[fd12:3456::20]:8080/",
+    "http://radarr:7878/",
+    "http://0x-tools.example.com/",
 ]
 
 
@@ -157,3 +190,45 @@ def test_the_second_hop_of_a_redirect_is_checked_too() -> None:
         asyncio.run(probe())
     assert refused.value.code == "forbidden_host"
     assert seen == ["http://ntfy.example.com/start"], f"the second hop was sent anyway: {seen}"
+
+
+@pytest.mark.parametrize("place", ["http://127.1/", "http://2130706433/", "http://0x7f000001/", "http://0.0.0.0/", "http://0x7f.1/"])
+def test_a_redirect_leads_a_member_to_no_other_spelling_of_loopback(place: str) -> None:
+    seen: list[str] = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        return httpx.Response(302, headers={"Location": place}) if len(seen) == 1 else httpx.Response(200)
+
+    async def probe() -> None:
+        async with outbound_client(member=True, transport=httpx.MockTransport(handler), follow_redirects=True) as client:
+            await client.get("http://ntfy.example.com/start")
+
+    with pytest.raises(AdapterError) as refused:
+        asyncio.run(probe())
+    assert refused.value.code == "forbidden_host"
+    assert len(seen) == 1, f"the second hop was sent anyway: {seen}"
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "127.1", "2130706433", "0.0.0.0", "127\u30020\u30020\u30021", "[::1]", "::1", "0:0:0:0:0:0:0:1", "::ffff:127.0.0.1"])
+def test_the_checks_beside_http_reach_nothing_on_the_server(host: str) -> None:
+    """TCP and ping do not go through httpx. A real listener: before 1.15.2 the TCP check said "open"."""
+
+    async def probe() -> None:
+        async def answer(_reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+            writer.close()
+
+        async with await asyncio.start_server(answer, "127.0.0.1", 0) as server:
+            port = server.sockets[0].getsockname()[1]
+            up, _, said = await health.check_tcp(f"{host}:{port}", 2)
+            assert not up and "is not an address nexdeck calls" in said, said
+            up, _, said = await health.check_ping(host, 1)
+            assert not up and "is not an address nexdeck calls" in said, said
+
+    asyncio.run(probe())
+
+
+def test_a_connection_still_reaches_a_service_beside_nexdeck() -> None:
+    """The administrator's own address keeps every spelling: only the member rule bars loopback."""
+    for url in ("http://127.0.0.1:7878/", "http://127.1:7878/", "http://localhost:7878/", "http://0.0.0.0:7878/"):
+        guard_outbound(url)
