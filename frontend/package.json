@@ -1,7 +1,7 @@
 {
   "name": "nexdeck-frontend",
   "private": true,
-  "version": "1.15.1",
+  "version": "1.15.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -70,7 +70,7 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
-    "glob": "^14.0.7",
-    "minimatch@^10": "^11.0.3"
+    "glob": "^15.0.20",
+    "minimatch@^10": "^11.0.31"
   }
 }

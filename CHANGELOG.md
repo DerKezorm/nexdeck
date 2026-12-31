@@ -3,6 +3,13 @@
 All notable changes to nexdeck. The format follows Keep a Changelog; the
 project uses semantic versioning.
 
+## 1.15.2 (2026-12-31)
+
+### Security
+
+- **A member can no longer point nexdeck at the server it runs on.** The addresses a member types in, for a notification channel, a health check or an RSS card, may not lead to loopback or to the metadata service of a cloud. Only the usual spelling was recognised: `127.1`, `2130706433`, `0x7f000001`, `0.0.0.0` and others reached the same places, directly or through a redirect, and the metadata address in such a spelling was not refused for connections either. Every spelling of an address is now read as the address it is; names are, as before, not looked up. Using it took an account on the installation. Connections an administrator sets up may still use loopback, and `NEXDECK_ALLOW_LOOPBACK_TARGETS=1` still lifts the rule for members. Thanks to Ugur Celik (ucsurf) for the private report.
+- **Build tools: glob 15.0.20 and minimatch 11.0.31.** The versions before had several advisories, among them GHSA-w4g8-mp59-hhc3 and GHSA-p9q2-3w37-w9wr. Both only run while the frontend is built and are not in the image.
+
 ## 1.15.1 (2026-12-28)
 
 ### Fixed

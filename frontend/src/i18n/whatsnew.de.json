@@ -2253,6 +2253,19 @@
       "small": [
         "Eine selbst gebaute Karte, die bei Pocket ID /api/users oder /api/audit-logs/all abfragt, braucht unter Pocket ID 3 die neuen Adressen: /api/admin/users und /api/admin/audit-logs."
       ]
+    },
+    "1.15.2": {
+      "lead": "Sicherheit: Ein Mitglied erreicht keine Dienste mehr auf dem Server selbst.",
+      "sections": [
+        {
+          "title": "Geschlossen: andere Schreibweisen der eigenen Adresse",
+          "body": "Mitglieder dürfen einen Benachrichtigungskanal, eine Erreichbarkeitsprüfung oder eine RSS-Karte nicht auf den Server richten, auf dem nexdeck läuft. Schreibweisen wie 127.1 oder 2130706433 kamen an dieser Regel vorbei, auch über eine Weiterleitung. Jetzt werden sie erkannt. Dafür brauchte es ein Konto auf deinem nexdeck; hast du Mitglieder, denen du nicht ganz vertraust, aktualisiere bald."
+        }
+      ],
+      "smallTitle": "Außerdem in dieser Version",
+      "small": [
+        "Die Werkzeuge, mit denen nexdeck gebaut wird, sind wieder auf dem neuesten Stand."
+      ]
     }
   }
 }
